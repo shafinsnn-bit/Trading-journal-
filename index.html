@@ -181,6 +181,7 @@ input[type=range]{padding:0;height:28px}
 <div class="card st"><small>Win rate</small><b id="wr">–</b></div>
 <div class="card st"><small>Total pips</small><b id="tp">–</b></div>
 </div>
+<div class="card" id="plc"><h2>Profit &amp; Loss</h2><div id="plb"></div><div class="mx" id="plm" style="margin:12px 0 0"></div></div>
 <div class="card"><h2>Equity curve</h2><div id="eq2"></div></div>
 <div class="mx" id="mx2"></div>
 <div class="card"><h2>Recent trades</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Pips</th><th>P/L</th></tr></thead><tbody id="recent"></tbody></table></div><p class="m" id="dcount" style="font-size:12px;margin:8px 0 0"></p></div>
@@ -432,12 +433,26 @@ $('add').onclick=()=>{
   calcResult(t,num('exit'),null);
   S.trades.unshift(t);save();
   ['entry','slp','sl','tpp','exit','logic','clot'].forEach(i=>$(i).value='');
-  m.textContent='Saved.';render();
+  m.textContent=t.closed?'Saved and closed.':'Saved as an open trade. To count its profit or loss, open the Journal tab, enter the exit price under Close trade and tap Update.';render();
 };
 function upd(id){
   const t=S.trades.find(t=>t.id===id);
   const x=parseFloat($('x'+id).value),mv=parseFloat($('m'+id).value);
   calcResult(t,isNaN(x)?null:x,isNaN(mv)?null:mv);save();render();
+}
+function drawPL(){
+  const d=S.trades.filter(t=>t.closed),open=S.trades.length-d.length;
+  const net=r(d.reduce((a,t)=>a+(t.pl||0),0),2),pct=S.start?net/S.start*100:0;
+  const sg=v=>(v>0?'+':'')+money(v),pad=n=>String(n).padStart(2,'0'),ymd=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+  const now=new Date(),today=ymd(now),wk=new Date(now);wk.setDate(wk.getDate()-((wk.getDay()+6)%7));const wks=ymd(wk),mo=today.slice(0,7);
+  const sum=f=>r(d.filter(t=>f(String(t.date||''))).reduce((a,t)=>a+(t.pl||0),0),2);
+  const pt=sum(x=>x===today),pw=sum(x=>x>=wks&&x<=today),pm=sum(x=>x.slice(0,7)===mo);
+  const st=!d.length?['No closed trades yet','m']:net>0?['You are in profit','p']:net<0?['You are in loss','n']:['Break-even','m'];
+  $('plb').innerHTML='<div class="'+st[1]+'" style="font-size:18px;font-weight:700">'+st[0]+'</div>'
+    +'<div class="'+st[1]+'" style="font-size:30px;font-weight:800;line-height:1.2">'+(d.length?sg(net):'–')+(d.length?' <span style="font-size:15px;font-weight:600">('+(pct>0?'+':'')+fmt(pct,1)+'%)</span>':'')+'</div>'
+    +'<div class="m" style="font-size:12px;margin-top:2px">'+(d.length?'Closed trades compared with your starting balance of '+money(S.start)+'.':'Profit or loss counts once a trade is closed: in the Journal, enter its exit price and tap Update.')+'</div>';
+  $('plm').innerHTML=[['Today',pt],['This week',pw],['This month',pm]].map(x=>'<div class="card st"><small>'+x[0]+'</small><b class="'+cls(x[1])+'">'+sg(x[1])+'</b></div>').join('')
+    +'<div class="card st"><small>Open trades</small><b>'+open+'</b>'+(open?'<small>not counted yet</small>':'')+'</div>';
 }
 function del(id){S.trades=S.trades.filter(t=>t.id!==id);save();render()}
 function render(){
@@ -530,6 +545,7 @@ function drawStats(){
   const bkh=G.map(([n,f])=>{const x=d.filter(f),s=r(x.reduce((a,t)=>a+t.pl,0),2);return `<tr><td>${n}</td><td>${x.length}</td><td>${x.length?Math.round(x.filter(t=>t.pl>0).length/x.length*100)+'%':'–'}</td><td class="${cls(s)}">${x.length?money(s):'–'}</td></tr>`}).join('');
   $('bk').innerHTML=bkh;$('bk2').innerHTML=bkh;
   $('recent').innerHTML=S.trades.length?S.trades.slice(0,6).map(t=>`<tr><td>${esc(t.date)}</td><td>${t.pair}</td><td><span class="chip ${t.dir>0?'buy':'sell'}">${t.dir>0?'Buy':'Sell'}</span></td><td class="${cls(t.pips)}">${t.pips!=null?fmt(t.pips,1):'–'}</td><td class="${cls(t.pl)}">${t.closed?money(t.pl):'<span class="m">open</span>'}</td></tr>`).join(''):'<tr><td colspan="5" class="m">No trades yet.</td></tr>';
+  drawPL();
   const op=S.trades.length-d.length;$('dcount').textContent=S.trades.length?S.trades.length+' trade'+(S.trades.length>1?'s':'')+' logged · '+d.length+' closed · '+op+' open':'';
 }
 
