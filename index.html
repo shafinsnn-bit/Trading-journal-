@@ -301,13 +301,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:n
 *{-webkit-tap-highlight-color:transparent}
 button,select{-webkit-touch-callout:none;touch-action:manipulation}
 button{-webkit-user-select:none;user-select:none}
-@supports(-webkit-touch-callout:none){
- input,select,textarea{font-size:16px}
- input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:42px;text-align:left}
- input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
-}
+.ios input,.ios select,.ios textarea{font-size:16px}
+.ios input[type=date],.ios input[type=time]{-webkit-appearance:none;appearance:none;min-height:42px;text-align:left}
+.ios input[type=date]::-webkit-date-and-time-value,.ios input[type=time]::-webkit-date-and-time-value{text-align:left}
 #iosb{border-left:4px solid var(--ac);margin-bottom:12px}
-#iosb .row{justify-content:space-between;flex-wrap:nowrap;gap:12px;font-size:13px}
+#iosb .row{justify-content:space-between;flex-wrap:nowrap;gap:12px;font-size:13px;align-items:center}
+#iosb button{white-space:nowrap;flex:none}
 .iosl{padding-left:20px;margin:6px 0 0;line-height:1.8;font-size:14px}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
