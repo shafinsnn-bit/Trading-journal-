@@ -259,6 +259,25 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 /* phone */
 @media(max-width:640px){.card{border-radius:var(--rs)}.tabs{border-radius:10px 10px 0 0}.tabs button,.tabs button.on{border-radius:6px}h2{font-size:11.5px}.st b{font-size:19px}body:before{background-size:32px 32px}}
 @media(prefers-reduced-motion:reduce){.ses i.on:before,.stats>.st{animation:none!important}}
+
+/* ===== v17 phone: floating text-only nav, no emoji icons ===== */
+@media(max-width:640px){
+ .w{padding:10px 10px calc(100px + env(safe-area-inset-bottom,0px))}
+ .hd{position:sticky;top:0;z-index:30;margin:-10px -10px 12px;padding:9px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--bd)}
+ .hd h1{font-size:16px;letter-spacing:.01em}
+ .tabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:3px;padding:5px;border:1px solid color-mix(in srgb,var(--ac) 20%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 36px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06) inset}
+ .tabs button{flex:0 0 auto;width:auto;min-width:80px;white-space:nowrap;height:40px;padding:0 14px;flex-direction:row;justify-content:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--mut);border-radius:8px;box-shadow:none;overflow:visible;transition:background .25s,color .25s,transform .15s}
+ .tabs button:before,.tabs button.on:before{content:none!important;display:none!important}
+ .tabs button:active{transform:scale(.96)}
+ .tabs button.on{color:#1a0f05;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 16px color-mix(in srgb,var(--ac) 45%,transparent)}
+ #bgbtn,#th,#adm{font-size:0!important;padding:6px 10px}
+ #bgbtn:before{content:"Bg";font-size:12px}#th:before{content:"Theme";font-size:12px}
+ #adm:not([data-on]):before{content:"Admin";font-size:12px}#adm[data-on]:before{content:"\2190 Back";font-size:12px}
+ .usr .ui{display:none}.usr{padding:4px 9px}
+ #who{display:inline!important;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+ .ck.me{grid-column:1/-1}
+ .ckn .m{display:none}
+}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -270,11 +289,12 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 <div class="fl" id="lpw"><label id="lpl">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
 <div class="m" id="lpr" style="display:none;font-size:12px;text-align:left;margin:-2px 0 8px;line-height:1.7"></div><div class="fl" id="lcw"><label>Confirm password</label><input id="lc" type="password" autocomplete="new-password"></div>
 <label class="kp" id="lkw"><input id="lk" type="checkbox" style="width:auto"> Keep me signed in on this device</label>
+<div id="lvw" style="display:none"><div class="fl"><label>Verification code</label><input id="lvc" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="------" style="text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;padding:12px 10px"></div><p class="m" style="font-size:12px;margin:0 0 10px;line-height:1.6">Check your inbox and spam folder. The code is valid for about an hour.</p><div class="row" style="justify-content:center;margin-bottom:10px"><button class="s" id="lrs">Send new code</button><button class="s" id="lvb">Wrong email?</button></div></div>
 <button id="lgo" style="width:100%"></button><div class="n" id="le" style="min-height:20px;margin-top:8px;font-size:13px"></div>
 <div id="lgw" style="display:none"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div><p class="m" id="gm" style="font-size:12px;margin:6px 0 0"></p></div>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 16</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
+<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 18</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
@@ -710,7 +730,7 @@ function showLock(mode){
   MODE=RECOVER?'recover':(mode==='signup'&&canSign?'signup':'login');
   const su=MODE==='signup',rc=MODE==='recover',on=CLOUD;
   document.body.classList.add('locked');$('lock').style.display='flex';$('usr').style.display='none';
-  show('lcfg',!on);show('lnw',on&&su);show('luw',on&&!rc);show('lpw',on);show('lcw',on&&(su||rc));show('lkw',on);show('lgo',on);show('lgw',on&&!rc&&!!GID);
+  show('lcfg',!on);show('lnw',on&&su);show('luw',on&&!rc);show('lpw',on);show('lcw',on&&(su||rc));show('lkw',on);show('lgo',on);show('lgw',on&&!rc&&!!GID);show('lvw',false);
   $('lt').textContent=rc?'Choose a new password':su?'Create your account to get started':'Welcome back, log in to continue';
   $('lgo').textContent=rc?'Save new password':su?'Create account':'Log in';
   $('lpl').textContent=rc?'New password':'Password';
@@ -741,6 +761,7 @@ async function enter(j){
 }
 $('lgo').onclick=async()=>{
   if(!CLOUD)return;
+  if(MODE==='verify'){doVerify();return}
   const em=$('lu').value.trim(),p=$('lp').value;$('le').textContent='';
   try{
     if(MODE==='recover'){
@@ -761,7 +782,7 @@ $('lgo').onclick=async()=>{
       if(p!==$('lc').value){bad('Passwords do not match.');return}
       lbusy(true);
       const j=await api('/auth/v1/signup',{method:'POST',auth:false,body:{email:em,password:p,data:{name:nm}}});
-      if(!j||!j.access_token){showLock('login');$('lu').value=em;msg('Account created. Check your email to confirm it, then log in.',true);return}
+      if(!j||!j.access_token){showVerify(em,'Account created. Enter the code we emailed you.',true,45);return}
       await enter(j);
     }else{
       if(!p){bad('Enter your password.');return}
@@ -769,11 +790,41 @@ $('lgo').onclick=async()=>{
       const j=await api('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:em,password:p}});
       await enter(j);
     }
-  }catch(e){lbusy(false);bad(errMsg(e))}
+  }catch(e){lbusy(false);if(MODE==='login'&&/not confirmed/i.test(String(e&&e.message||e))){showVerify(em,'Your email is not verified yet. Tap Send new code, then enter it here.',false,0);return}bad(errMsg(e))}
 };
 $('lp').addEventListener('input',()=>{if(MODE!=='login')pwHint($('lpr'),$('lp').value)});
-['ln','lu','lp','lc'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()}));
+['ln','lu','lp','lc','lvc'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()}));
 $('lsw').onclick=()=>showLock(MODE==='signup'?'login':'signup');
+// ===== email verification code (OTP) =====
+let VEM='',VCD=0,VT=null;
+function cool(n){clearTimeout(VT);VCD=n;const b=$('lrs'),t=()=>{if(VCD<=0){b.disabled=false;b.textContent='Send new code';return}b.disabled=true;b.textContent='Send new code ('+VCD+'s)';VCD--;VT=setTimeout(t,1000)};t()}
+function showVerify(em,note,ok,wait){
+  showLock('login');MODE='verify';VEM=em;
+  ['lnw','luw','lpw','lcw','lkw','lgw','lfg','lsw','lpr'].forEach(i=>show(i,false));
+  show('lvw',true);show('lgo',true);$('lgo').textContent='Verify email';
+  $('lt').textContent='We sent a verification code to '+em;
+  $('lvc').value='';msg(note||'',ok);lbusy(false);cool(wait||0);
+  try{$('lvc').focus()}catch(e){}
+}
+async function doVerify(){
+  const c=$('lvc').value.replace(/\s/g,'');
+  if(c.length<6){bad('Enter the code from your email.');return}
+  lbusy(true);
+  try{
+    let j;
+    try{j=await api('/auth/v1/verify',{method:'POST',auth:false,body:{type:'signup',email:VEM,token:c}})}
+    catch(e1){if(e1.net)throw e1;j=await api('/auth/v1/verify',{method:'POST',auth:false,body:{type:'email',email:VEM,token:c}})}
+    if(!j||!j.access_token)throw new Error('Verification did not return a session. Try logging in.');
+    await enter(j);
+  }catch(e){lbusy(false);bad(e&&e.net?errMsg(e):(/expired|invalid|otp|token/i.test(String(e&&e.message))?'That code is wrong or has expired. Tap Send new code.':errMsg(e)))}
+}
+$('lrs').onclick=async()=>{
+  if(VCD>0||!VEM)return;
+  try{await api('/auth/v1/resend',{method:'POST',auth:false,body:{type:'signup',email:VEM}});msg('A new code was sent. Check your inbox and spam folder.',true);cool(60)}
+  catch(e){bad(errMsg(e))}
+};
+$('lvb').onclick=()=>showLock('signup');
+
 $('lfg').onclick=async()=>{
   const em=$('lu').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){bad('Type your email above first, then tap Forgot password.');return}
@@ -1375,4 +1426,8 @@ boot();
  }
  window._mk={st,isOpen,Z,overlap,fd,both};
  tick();setInterval(tick,1000)})();
+
+(function(){const T=document.querySelector('.tabs');if(!T)return;
+ const c=()=>{if(innerWidth>640)return;const a=T.querySelector('button.on');if(a)T.scrollTo({left:a.offsetLeft-(T.clientWidth-a.offsetWidth)/2,behavior:'smooth'})};
+ new MutationObserver(c).observe(T,{attributes:true,subtree:true,attributeFilter:['class']})})();
 </script></body></html>
