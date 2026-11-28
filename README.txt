@@ -1,9 +1,13 @@
-TRADING JOURNAL v12  (online accounts, admin sees everyone)
+TRADING JOURNAL v15  (design refresh on top of v14: online accounts, admin, playbook, screenshots)
 Files: index.html, config.js, supabase-setup.sql, manifest.json, sw.js, .nojekyll, bg.jpg, logo.png, icons/
 
-The page header must say "version 12". If it does not, you are seeing an old copy.
+The page header must say "version 15". If it does not, you are seeing an old copy.
+- NEW in v15: full-width left-aligned layout, sharper corners, left sidebar rail, richer shades, two-column dashboard, live market-sessions clock (Sydney/Tokyo/London/New York, UTC) and a gridded equity chart. No setup changes needed.
 
 WHAT CHANGED
+- NEW in v14: Screenshots (Playbook tab > Shots). Save chart screenshots with a type (Setup/Win/Loss/Mistake/Analysis/Other), a caption and an optional linked trade. Tap one to view it full size. Files are stored privately in Supabase Storage.
+  ONE EXTRA STEP: run supabase-screenshots.sql once in Supabase (SQL Editor > New query > paste > Run). Without it, uploads say "Bucket not found".
+- NEW in v13: Playbook tab. Write your rules and strategy once; they become a daily checklist (resets every day). Also a Pre-market analysis form (bias, levels, news, plan, daily limits), and a Notes section for findings/mistakes (pin a note to see it on your checklist). Everything is saved to your online account.
 - Accounts and journals now live online in your own free Supabase project, not in each browser.
 - Friends open your link, sign up with email + password, and their journal is saved to their account.
 - Admin panel (header button) lists everyone who signed up, with their stats and trades.
