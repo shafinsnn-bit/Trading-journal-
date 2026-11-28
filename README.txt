@@ -1,11 +1,16 @@
-TRADING JOURNAL v16  (market clocks on the dashboard, on top of the v15 design)
+TRADING JOURNAL v20
 Files: index.html, config.js, supabase-setup.sql, manifest.json, sw.js, .nojekyll, bg.jpg, logo.png, icons/
 
-The page header must say "version 16". If it does not, you are seeing an old copy.
+The page header must say "v20". If it does not, you are seeing an old copy.
+- ALSO in v18: iPhone / iPad app mode. Launch splash screen, status-bar and keyboard fixes, an "Add to Home Screen" guide (login page, a banner, and Settings), and exports use the iPhone share sheet (Save to Files) when installed.
+- NEW in v18: email verification code (OTP). After sign-up the page asks for the 6-digit code emailed to the person (with resend and a cooldown). Setup is in email-otp-template.txt: turn "Confirm email" ON in Supabase, paste the template, and use your own SMTP so emails reach everyone. If you leave "Confirm email" OFF, nothing changes and no code is asked.
+- NEW in v17: phone navigation is now a floating text-only bar (no emoji icons) that slides to the active tab; header buttons on phones are plain text labels.
 - NEW in v16: Market clocks at the top of the Dashboard (Sydney, Tokyo, London, New York and your own time) with open/closed status and countdowns, the US stock market (NYSE 9:30-16:00 ET) line, and the next London-New York overlap shown in your local time. Daylight saving is handled automatically.
 - NEW in v15: full-width left-aligned layout, sharper corners, left sidebar rail, richer shades, two-column dashboard, live market-sessions clock (Sydney/Tokyo/London/New York, UTC) and a gridded equity chart. No setup changes needed.
 
 WHAT CHANGED
+- NEW in v20: (1) Daily loss lock: Settings > Daily loss lock. Set max losing trades, max daily loss % and max trades per day. When hit, the Dashboard and Calculator show a red lock banner and the Save trade button asks you to confirm an override (override trades are marked in the Journal). (2) Mistake tracking: in the Journal, open "Tag this trade" on any trade and pick what went wrong (or "Followed plan"). Dashboard and Stats show which habits cost you the most. (3) Prop-firm tracker: Settings > Prop-firm challenge. Set account size, profit target %, max drawdown %, daily loss limit % and static or trailing drawdown. The Dashboard shows progress bars for target, drawdown room and daily room. A prop limit breach also locks trading. No Supabase changes needed.
+- NEW in v19: cleaner phone header (logo + full "Trading Journal" title + profile avatar, with your initials if you have no photo). Theme and Background moved from the header into Settings. Background removed from the Backup tab. Playbook tabs use consistent line icons instead of emoji. Checklist rules are readable (normal case, brighter text). Bottom navigation is docked to the screen edge instead of floating over your content. Email code (OTP) check is more forgiving and shows the real reason when an email cannot be sent.
 - NEW in v14: Screenshots (Playbook tab > Shots). Save chart screenshots with a type (Setup/Win/Loss/Mistake/Analysis/Other), a caption and an optional linked trade. Tap one to view it full size. Files are stored privately in Supabase Storage.
   ONE EXTRA STEP: run supabase-screenshots.sql once in Supabase (SQL Editor > New query > paste > Run). Without it, uploads say "Bucket not found".
 - NEW in v13: Playbook tab. Write your rules and strategy once; they become a daily checklist (resets every day). Also a Pre-market analysis form (bias, levels, news, plan, daily limits), and a Notes section for findings/mistakes (pin a note to see it on your checklist). Everything is saved to your online account.
@@ -40,3 +45,11 @@ TROUBLESHOOTING
 - Login page says "Not connected yet": config.js is empty or was not uploaded.
 - "Your profile was not found": supabase-setup.sql was not run (or was run after you signed up). See the last lines of that file.
 - "Not saved yet" badge: no internet or a rule error. It retries by itself; Settings > Sync now forces it.
+
+INSTALL ON IPHONE / IPAD (works like an app, free)
+1. Host the files (Netlify Drop or GitHub Pages) so you have an https link. A file opened from a folder cannot be installed.
+2. On the iPhone open the link in Safari (Chrome works on iOS 16.4 or newer).
+3. Tap Share (square with an arrow) > Add to Home Screen > Add.
+4. Open "Journal" from the home screen. It runs full screen with its own icon.
+5. Log in once. Your journal syncs to your account, so the same login works on any other phone or computer.
+If you update the files later, close the app fully and open it again to get the new copy.

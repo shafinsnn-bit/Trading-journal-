@@ -338,6 +338,35 @@ button{-webkit-user-select:none;user-select:none}
  .tabs button.on{color:#1a0f05}
 }
 @media(min-width:641px){.hd h1{font-size:20px}}
+
+/* ===== v20: daily lock, mistakes, prop tracker ===== */
+.lockc,.lockb{border-left:4px solid var(--g);padding:12px 14px}
+.lockc.bad,.lockb.bad{border-left-color:var(--r);background:linear-gradient(90deg,color-mix(in srgb,var(--r) 15%,var(--card)),var(--card))}
+.lkh{display:flex;align-items:center;gap:8px;font-size:15px}.lkh .ico{width:20px;height:20px}
+.lockc.bad .lkh,.lockb.bad .lkh{color:var(--r)}.lockc.ok .lkh .ico,.lockb.ok .lkh .ico{color:var(--g)}
+.lkr{margin:6px 0 0;font-weight:600;color:var(--r);font-size:14px;line-height:1.45}
+.lkc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lkc span{padding:3px 9px;border:1px solid var(--bd);border-radius:4px;background:var(--in);font-size:12px;font-weight:600;color:var(--mut)}
+.lockb.off{display:none!important}
+#add.lockbtn{background:var(--r);color:#fff;box-shadow:none}
+.pmx{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
+.pmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:13px}
+.pmh span{color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;font-weight:700}
+.bar.good i{background:var(--g)}.bar.warn i{background:var(--w)}.bar.bad i{background:var(--r)}
+.pph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pph b{display:flex;align-items:center;gap:8px;font-size:16px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:var(--mut)}.ppl b{color:var(--tx)}
+td.mk{white-space:normal;min-width:190px}
+td.mk summary{font-weight:500;font-size:12px;color:var(--mut)}
+.mkc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mkc button{padding:5px 10px;font-size:12px;font-weight:600}
+.mkc button.on{background:var(--r);color:#fff;border-color:transparent}
+.mkc button.on.ok{background:var(--g);color:#06281c}
+.mkt{display:inline-flex;gap:4px;flex-wrap:wrap}
+.cfgh{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+@media(max-width:640px){
+ #jt td.mk{grid-column:1/-1;order:13;min-width:0}#jt td.rs{order:14}
+}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -355,7 +384,7 @@ button{-webkit-user-select:none;user-select:none}
 <p class="m" id="iosh" hidden style="font-size:12px;margin:8px 0">On iPhone or iPad: tap <b>Share</b> then <b>Add to Home Screen</b> to install this as an app.</p>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v19</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span id="who"></span></span></div></div>
+<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v20</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span id="who"></span></span></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
@@ -364,6 +393,7 @@ button{-webkit-user-select:none;user-select:none}
 
 <div class="tab" data-t="dash">
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Dashboard</h2><div class="row"><button class="s" id="dall">All trades</button><button id="dnew">+ New trade</button></div></div>
+<div class="card lockc ok" id="lockc" style="display:none"></div>
 <div class="card" id="clkc"><h2>Market clocks &amp; best time to trade</h2><div class="clkg" id="clkg"></div><div class="best" id="best"></div></div>
 <div class="stats">
 <div class="card st"><small>Starting balance ($)</small><input id="start" type="number" step="any"></div>
@@ -373,15 +403,18 @@ button{-webkit-user-select:none;user-select:none}
 <div class="card st"><small>Total pips</small><b id="tp">–</b></div>
 </div>
 <div class="card pbbar" id="pbbar2"></div>
+<div class="card" id="propc" style="display:none"></div>
 <div class="card c6" id="plc"><h2>Profit &amp; Loss</h2><div id="plb"></div><div class="mx" id="plm" style="margin:12px 0 0"></div></div>
 <div class="card c6"><h2>Equity curve</h2><div id="eq2"></div></div>
 <div class="mx" id="mx2"></div>
 <div class="card c6"><h2>Recent trades</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Pips</th><th>P/L</th></tr></thead><tbody id="recent"></tbody></table></div><p class="m" id="dcount" style="font-size:12px;margin:8px 0 0"></p></div>
 <div class="card c6"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk2"></tbody></table></div></div>
+<div class="card c6"><h2>Mistakes</h2><div id="mkb2"></div></div>
 </div>
 
 <div class="card tab pbbar off" data-t="calc" id="pbbar"></div>
 <div class="tab" data-t="plan" id="plan"></div>
+<div class="card tab lockb ok off" data-t="calc" id="lockb"></div>
 <div class="card tab" data-t="calc"><h2>New trade</h2>
 <div class="g">
 <div><label>Date</label><input id="date" type="date"></div>
@@ -422,9 +455,9 @@ button{-webkit-user-select:none;user-select:none}
 <div class="tw"><table style="min-width:520px"><thead><tr><th>Pair</th><th>Pip size</th><th>$ per pip per 1 lot</th><th>Lot step</th></tr></thead><tbody id="cfgb"></tbody></table></div>
 <p class="m" style="font-size:12px;margin-bottom:0">Pip size = price move counted as 1 pip. Gold: 0.10 = $10/lot (100 oz). USDJPY, USDCAD and USDCHF: $ per pip is calculated from your entry price automatically (the table value is only a fallback). Crosses like EURJPY, GBPJPY and EURGBP depend on live rates, so keep their value close to your broker. Crypto: 1 lot = 1 coin here, so use small lot steps. Brokers differ, so match this table to your platform.</p></details>
 
-<div class="tab" data-t="stats"><div class="card"><h2>Equity curve</h2><div id="eq"></div></div><div class="mx" id="mx"></div><div class="card"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk"></tbody></table></div></div></div>
+<div class="tab" data-t="stats"><div class="card"><h2>Equity curve</h2><div id="eq"></div></div><div class="mx" id="mx"></div><div class="card"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk"></tbody></table></div></div><div class="card"><h2>Mistakes</h2><div id="mkb"></div></div></div>
 <div class="card tab" data-t="journal"><h2>Trades</h2>
-<div class="tw"><table id="jt"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Lot</th><th>News / Impact</th><th>Logic</th><th>Pips</th><th>P/L</th><th>Balance</th><th>Result (edit)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="tw"><table id="jt"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Lot</th><th>News / Impact</th><th>Logic</th><th>Mistakes</th><th>Pips</th><th>P/L</th><th>Balance</th><th>Result (edit)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
 
 <div class="card tab" data-t="profile" id="acct"><h2>Edit profile</h2>
@@ -443,6 +476,14 @@ button{-webkit-user-select:none;user-select:none}
 <div class="row bgrow"><button class="s" data-bg="none">None</button><button class="s" data-bg="mine">My image</button><button class="s" data-bg="gold">Gold</button><button class="s" data-bg="euro">EUR/USD</button><button class="s" data-bg="candles">Candles</button><button class="s" data-bg="aurora">Aurora</button><button id="bgup"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Upload my image</button><input id="bgf" type="file" accept="image/*" hidden></div>
 <div class="g" style="margin-top:12px"><div><label>Dim (for readability)</label><input id="bgd" type="range" min="0" max="90" value="45"></div><div><label>Blur</label><input id="bgb" type="range" min="0" max="20" value="0"></div></div>
 <p class="m" style="font-size:12px;margin:8px 0 0">Your image stays on this device. <span id="bgm"></span></p></div>
+<div class="card tab" data-t="settings" id="limc"><h2>Daily loss lock</h2>
+<label class="chk"><input type="checkbox" id="lm_on"> Lock trading for the day when I hit a limit</label>
+<div class="cfgh"><div><label>Max losing trades per day</label><input id="lm_l" type="number" min="0" step="1"></div><div><label>Max daily loss (% of balance, 0 = off)</label><input id="lm_p" type="number" min="0" step="any"></div><div><label>Max trades per day (0 = off)</label><input id="lm_t" type="number" min="0" step="1"></div></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">When a limit is hit, the Save trade button turns red and shows a lock banner. You can still override it, but the trade is marked Override in your journal.</p></div>
+<div class="card tab" data-t="settings" id="propcfg"><h2>Prop-firm challenge</h2>
+<label class="chk"><input type="checkbox" id="pp_on"> Track a prop-firm challenge on my Dashboard</label>
+<div id="ppf" style="display:none"><div class="cfgh"><div><label>Challenge name</label><input id="pp_n" maxlength="40" placeholder="e.g. FTMO 100k"></div><div><label>Account size ($, blank = starting balance)</label><input id="pp_s" type="number" min="0" step="any"></div><div><label>Profit target (%)</label><input id="pp_t" type="number" min="0" step="any"></div><div><label>Max drawdown (%)</label><input id="pp_d" type="number" min="0" step="any"></div><div><label>Daily loss limit (%)</label><input id="pp_y" type="number" min="0" step="any"></div><div><label>Drawdown type</label><select id="pp_k"><option value="0">Static (from starting balance)</option><option value="1">Trailing (from highest equity)</option></select></div><div><label>Minimum trading days</label><input id="pp_m" type="number" min="0" step="1"></div></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">Uses your closed trades. The daily limit counts from the balance at the start of each day. Match the numbers to your firm's rules.</p></div></div>
 <div class="card tab" data-t="settings" id="iosc" hidden><h2>Install on iPhone / iPad</h2>
 <ol class="iosl"><li>Open this website in <b>Safari</b> (Chrome on iPhone also works on iOS 16.4 or newer).</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Journal</b> from your home screen. It runs full screen like a normal app.</li></ol></div>
 <div class="card tab" data-t="settings"><h2>Cloud sync</h2>
@@ -481,8 +522,14 @@ const IC={
  warn:'<path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h0"/>',
  ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
- shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 };
+const MIST=['Followed plan','Moved stop loss','Over-risked','Broke my rules','FOMO entry','Revenge trade','No confirmation','Exited too early','Held too long','Traded news','Overtraded'];
+const MOPEN=new Set();let OV=false;
+function _today(){const n=new Date(),z=x=>String(x).padStart(2,'0');return n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())}
 const ico=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>';
 //<core>
 const r=(x,n=6)=>Math.round(x*Math.pow(10,n))/Math.pow(10,n);
@@ -651,11 +698,13 @@ $('mode').onchange=()=>{S.cfg.mode=$('mode').value;save();live()};
 $('add').onclick=()=>{
   const q=live(),m=$('msg'),c=cfg(),e=num('entry'),sl=num('sl');
   if(e==null||sl==null||!q.lot){m.textContent='Enter entry and SL (and risk %) to get a lot size.';return}
+  const ds=dayStat($('date').value||_today());
+  if(ds.locked&&!OV){OV=true;m.textContent='Locked: '+ds.reasons.join('; ')+'. Tap the button again only if you truly want to break your rule.';limUI();return}
   const t={id:Date.now(),date:$('date').value,pair:$('pair').value,dir:dir(),entry:e,sl,tp:num('tpp'),lot:q.lot,risk:num('risk'),
     slp:q.slp,tpp:q.tpp,ps:c.pip,pv:q.pv,base:!!c.base,fees:num('fees')||0,bal:q.bal,
     news:$('news').value,nt:$('nt').value,imp:$('imp').value,logic:$('logic').value.trim()};
   calcResult(t,num('exit'),null);
-  S.trades.unshift(t);save();
+  if(ds.locked)t.ov=1;OV=false;S.trades.unshift(t);save();
   ['entry','slp','sl','tpp','exit','logic','clot'].forEach(i=>$(i).value='');
   m.textContent=t.closed?'Saved and closed.':'Saved as an open trade. To count its profit or loss, open the Journal tab, enter the exit price under Close trade and tap Update.';render();
 };
@@ -692,16 +741,16 @@ function render(){
   [...S.trades].reverse().forEach(t=>{run=r(run+(t.pl||0),2);rb[t.id]=run});
   $('tb').innerHTML=S.trades.length?S.trades.map(t=>{
     const dp=DP[t.pair];
-    return `<tr class="${t.closed?(t.pl>0?'win':t.pl<0?'loss':''):''}"><td data-l="Date">${esc(t.date)}</td><td data-l="Pair">${t.pair}</td><td data-l="Side"><span class="chip ${t.dir>0?'buy':'sell'}">${t.dir>0?'Buy':'Sell'}</span></td>
+    return `<tr class="${t.closed?(t.pl>0?'win':t.pl<0?'loss':''):''}"><td data-l="Date">${esc(t.date)}${t.ov?' <span class="chip sell">Override</span>':''}</td><td data-l="Pair">${t.pair}</td><td data-l="Side"><span class="chip ${t.dir>0?'buy':'sell'}">${t.dir>0?'Buy':'Sell'}</span></td>
 <td data-l="Entry">${fmt(t.entry,dp)}</td><td data-l="SL">${fmt(t.sl,dp)}<div class="m">${fmt(t.slp,1)} pips</div></td><td data-l="TP">${t.tp!=null?fmt(t.tp,dp):'–'}<div class="m">${fmt(t.tpp,1)} pips</div></td>
-<td data-l="Lot">${r(t.lot,4)}</td><td data-l="News">${t.news==='Yes'?esc(t.nt)+' <span class="chip '+({High:'sell',Medium:'md',Low:'buy'}[t.imp]||'')+'">'+t.imp+'</span>':'<span class="m">No news</span>'}</td><td class="l" data-l="Logic">${esc(t.logic)}</td>
+<td data-l="Lot">${r(t.lot,4)}</td><td data-l="News">${t.news==='Yes'?esc(t.nt)+' <span class="chip '+({High:'sell',Medium:'md',Low:'buy'}[t.imp]||'')+'">'+t.imp+'</span>':'<span class="m">No news</span>'}</td><td class="l" data-l="Logic">${esc(t.logic)}</td>${mkCell(t)}
 <td data-l="Pips" class="${cls(t.pips)}">${t.pips!=null?fmt(t.pips,1):'–'}</td>
 <td data-l="P/L" class="${cls(t.pl)}">${t.closed?money(t.pl):'<span class="m">open</span>'}${t.fees?'<div class="m">fees '+money(t.fees)+'</div>':''}</td>
 <td data-l="Balance">${t.closed?money(rb[t.id]):'<span class="m">open</span>'}</td>
 <td class="rs" data-l="Close trade"><input id="x${t.id}" type="number" step="any" placeholder="exit price" value="${t.exit==null?'':t.exit}"><input id="m${t.id}" type="number" step="any" placeholder="actual P/L $" value="${t.plm==null?'':t.plm}"><button class="s" onclick="upd(${t.id})">Update</button></td>
 <td class="dx"><button class="s" onclick="del(${t.id})" aria-label="Delete trade">✕</button></td></tr>`}).join('')
-   :'<tr><td colspan="14" class="m">No trades yet.</td></tr>';
-  live();drawStats();
+   :'<tr><td colspan="15" class="m">No trades yet.</td></tr>';
+  live();drawStats();limUI();drawProp();drawMist();fillLim();
 }
 $('start').value=S.start;
 $('start').addEventListener('input',()=>{const v=parseFloat($('start').value);if(!isNaN(v)){S.start=v;save();render()}});
@@ -716,13 +765,13 @@ const stamp=()=>new Date().toISOString().slice(0,10);
 $('expj').onclick=()=>{dl('trading-journal-'+stamp()+'.json',JSON.stringify(S,null,1),'application/json');$('bmsg').textContent='Backup downloaded.'};
 $('expc').onclick=()=>{
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  const hd=['Date','Pair','Side','Entry','SL','TP','Lot','Risk %','SL pips','TP pips','Fees','News','News time','Impact','Logic','Exit','Pips','P/L'];
-  const rows=S.trades.map(t=>[t.date,t.pair,t.dir>0?'Buy':'Sell',t.entry,t.sl,t.tp,t.lot,t.risk,t.slp,t.tpp,t.fees,t.news,t.nt,t.imp,t.logic,t.exit,t.pips,t.pl].map(q).join(','));
+  const hd=['Date','Pair','Side','Entry','SL','TP','Lot','Risk %','SL pips','TP pips','Fees','News','News time','Impact','Logic','Exit','Pips','P/L','Mistakes','Override'];
+  const rows=S.trades.map(t=>[t.date,t.pair,t.dir>0?'Buy':'Sell',t.entry,t.sl,t.tp,t.lot,t.risk,t.slp,t.tpp,t.fees,t.news,t.nt,t.imp,t.logic,t.exit,t.pips,t.pl,(t.mk||[]).join('; '),t.ov?'Yes':''].map(q).join(','));
   dl('trading-journal-'+stamp()+'.csv',[hd.map(q).join(',')].concat(rows).join('\n'),'text/csv');$('bmsg').textContent='CSV downloaded.'};
 $('impb').onclick=()=>$('impf').click();
 $('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.trades))throw 0;
-    S={start:+d.start||0,trades:d.trades,cfg:Object.assign(S.cfg,d.cfg||{}),pb:d.pb||S.pb};normCfg();normPB();save();$('start').value=S.start;loadCfg();render();$('bmsg').textContent='Imported '+S.trades.length+' trades.'}
+    S={start:+d.start||0,trades:d.trades,cfg:Object.assign(S.cfg,d.cfg||{}),pb:d.pb||S.pb,lim:d.lim||S.lim,prop:d.prop||S.prop};normCfg();normPB();save();$('start').value=S.start;loadCfg();render();$('bmsg').textContent='Imported '+S.trades.length+' trades.'}
   catch(x){$('bmsg').textContent='Not a valid backup file.'}};rd.readAsText(f);e.target.value=''};
 let dp=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
@@ -736,7 +785,7 @@ function moveInd(){const b=document.querySelector('.tabs button.on'),i=$('tind')
 function tab(n){
   if(!tabOn(n))n=ORD.find(tabOn)||'calc';
   if(n===curTab)return;
-  const dir=curTab==null||ORD.indexOf(n)>=ORD.indexOf(curTab)?1:-1;curTab=n;if(n==='profile')fillProfile();if(n==='plan')renderPlan();
+  const dir=curTab==null||ORD.indexOf(n)>=ORD.indexOf(curTab)?1:-1;curTab=n;if(n==='profile')fillProfile();if(n==='plan')renderPlan();if(n==='settings')fillLim(true);
   document.documentElement.style.setProperty('--dir',dir);
   let k=0;
   document.querySelectorAll('.tab').forEach(e=>{const on=e.dataset.t===n;e.style.display=on?'':'none';if(on)e.style.animationDelay=(k++*80)+'ms'});
@@ -804,6 +853,126 @@ $('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileRe
     B.t='img';B.v=c.toDataURL('image/jpeg',.75);applyBg();saveBg()};im.src=fr.result};
   fr.readAsDataURL(f);e.target.value=''};
 applyBg();
+
+
+// ===== v20: daily lock, prop tracker, mistakes =====
+function propStat(date){
+  const P=S.prop;if(!P||!P.on)return null;
+  const size=P.size>0?P.size:S.start,d=date||_today();
+  const cl=[...S.trades].filter(t=>t.closed).reverse();
+  let eq=size,peak=size;cl.forEach(t=>{eq=r(eq+t.pl,2);peak=Math.max(peak,eq)});
+  const net=r(eq-size,2),tgt=r(size*P.target/100,2),ddRoom=r(size*P.dd/100,2),dlRoom=r(size*P.dly/100,2);
+  const floor=P.trail?Math.min(size,peak-ddRoom):size-ddRoom;
+  const buf=P.dd>0?r(eq-floor,2):null;
+  const dayNet=r(cl.filter(t=>String(t.date)===d).reduce((a,t)=>a+t.pl,0),2);
+  const dailyRoom=P.dly>0?r(dlRoom+dayNet,2):null;
+  const days=new Set(cl.map(t=>t.date)).size;
+  return {size,eq,peak,net,tgt,ddRoom,dlRoom,floor,buf,dailyRoom,dayNet,days,
+    pct:size?net/size*100:0,hit:P.target>0&&net>=tgt,ddBreach:P.dd>0&&buf<=0,dayBreach:P.dly>0&&dailyRoom<=0};
+}
+function dayStat(date){
+  const L=S.lim,tr=S.trades.filter(t=>t.date===date),cl=tr.filter(t=>t.closed);
+  const losses=cl.filter(t=>t.pl<0).length,net=r(cl.reduce((a,t)=>a+t.pl,0),2);
+  const startBal=r(S.start+S.trades.filter(t=>t.closed&&String(t.date)<date).reduce((a,t)=>a+t.pl,0),2);
+  const reasons=[];
+  if(L.on){
+    if(L.losses>0&&losses>=L.losses)reasons.push(losses+' losing trades today (limit '+L.losses+')');
+    if(L.lossPct>0&&net<=-(startBal*L.lossPct/100))reasons.push('daily loss limit of '+L.lossPct+'% reached ('+money(net)+')');
+    if(L.trades>0&&tr.length>=L.trades)reasons.push(tr.length+' trades today (limit '+L.trades+')');
+  }
+  const ps=propStat(date);
+  if(ps&&ps.dayBreach)reasons.push('prop daily loss limit reached');
+  if(ps&&ps.ddBreach)reasons.push('prop max drawdown reached');
+  return {date,losses,net,count:tr.length,startBal,reasons,locked:reasons.length>0};
+}
+function lockHtml(ds){
+  const L=S.lim,ps=propStat(ds.date),c=[];
+  let h='<div class="lkh">'+ico(ds.locked?'lock':'shield')+'<b>'+(ds.locked?'Trading locked for today':'Daily limits: all clear')+'</b></div>';
+  if(ds.locked)h+='<div class="lkr">'+ds.reasons.map(esc).join(' · ')+'</div>';
+  if(L.on){c.push('Losses '+ds.losses+(L.losses>0?' / '+L.losses:''));c.push('Trades '+ds.count+(L.trades>0?' / '+L.trades:''))}
+  c.push('P/L today '+money(ds.net));
+  if(ps&&ps.dailyRoom!=null)c.push('Daily room '+money(ps.dailyRoom));
+  if(ps&&ps.buf!=null)c.push('Drawdown room '+money(ps.buf));
+  h+='<div class="lkc">'+c.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+  if(ds.locked)h+='<div class="m" style="font-size:13px;margin-top:8px">Step away from the charts, review your trades and come back tomorrow.</div>';
+  return h;
+}
+function limUI(){
+  const show=!!(S.lim.on||(S.prop&&S.prop.on)),ds=dayStat($('date').value||_today());
+  if(!ds.locked)OV=false;
+  const a=$('lockc'),b=$('lockb'),h=lockHtml(ds);
+  a.style.display=show?'':'none';a.className='card lockc '+(ds.locked?'bad':'ok');a.innerHTML=h;
+  b.className='card tab lockb '+(ds.locked?'bad':'ok')+(show?'':' off');b.innerHTML=h;
+  const ab=$('add');ab.classList.toggle('lockbtn',ds.locked);
+  ab.textContent=ds.locked?(OV?'Override and save trade':'Locked for today'):'Save trade';
+}
+$('date').addEventListener('change',()=>{OV=false;limUI()});
+function drawProp(){
+  const el=$('propc'),ps=propStat(_today()),P=S.prop;
+  if(!ps){el.style.display='none';return}
+  el.style.display='';
+  const cl=(pct)=>pct>50?'good':pct>25?'warn':'bad';
+  let st=['On track','buy'];
+  if(ps.ddBreach)st=['Failed: max drawdown hit','sell'];
+  else if(ps.hit&&ps.days>=P.days)st=['Target reached','buy'];
+  else if(ps.hit)st=['Target hit, '+(P.days-ps.days)+' more trading day(s) needed','md'];
+  else if(ps.dayBreach)st=['Daily loss limit hit','sell'];
+  else if((ps.buf!=null&&ps.buf/ps.ddRoom<.25)||(ps.dailyRoom!=null&&ps.dailyRoom/ps.dlRoom<.25))st=['Danger: close to a limit','md'];
+  const tp=ps.tgt>0?Math.max(0,Math.min(100,ps.net/ps.tgt*100)):0;
+  const bp=ps.buf!=null&&ps.ddRoom>0?Math.max(0,Math.min(100,ps.buf/ps.ddRoom*100)):100;
+  const dp=ps.dailyRoom!=null&&ps.dlRoom>0?Math.max(0,Math.min(100,ps.dailyRoom/ps.dlRoom*100)):100;
+  const mt=(l,v,sub,pct,c)=>'<div><div class="pmh"><span>'+l+'</span><b>'+v+'</b></div><div class="bar '+c+'"><i style="width:'+pct+'%"></i></div><div class="m" style="font-size:12px;margin-top:4px">'+sub+'</div></div>';
+  el.innerHTML='<div class="pph"><b>'+ico('target')+esc(P.name||'Prop challenge')+'</b><span class="chip '+st[1]+'">'+esc(st[0])+'</span></div><div class="pmx">'
+   +(P.target>0?mt('Profit target',money(ps.net)+' / '+money(ps.tgt),ps.hit?'Target reached':money(Math.max(0,ps.tgt-ps.net))+' still needed',tp,ps.hit?'good':'warn'):'')
+   +(ps.buf!=null?mt('Drawdown room',money(ps.buf),'Limit '+money(ps.floor)+' ('+(P.trail?'trailing':'static')+', '+P.dd+'%)',bp,cl(bp)):'')
+   +(ps.dailyRoom!=null?mt('Daily loss room',money(ps.dailyRoom),'Today '+money(ps.dayNet)+' of '+money(ps.dlRoom)+' allowed ('+P.dly+'%)',dp,cl(dp)):'')
+   +'</div><div class="ppl"><span>Equity <b>'+money(ps.eq)+'</b></span><span>Account <b>'+money(ps.size)+'</b></span><span>Trading days <b>'+ps.days+(P.days?' / '+P.days:'')+'</b></span><span>Return <b class="'+cls(ps.net)+'">'+(ps.pct>0?'+':'')+fmt(ps.pct,2)+'%</b></span></div>';
+}
+function fillLim(force){
+  const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#limc,#propcfg'))return;
+  const L=S.lim,P=S.prop;
+  $('lm_on').checked=!!L.on;$('lm_l').value=L.losses;$('lm_p').value=L.lossPct;$('lm_t').value=L.trades;
+  $('pp_on').checked=!!P.on;$('pp_n').value=P.name;$('pp_s').value=P.size||'';$('pp_t').value=P.target;$('pp_d').value=P.dd;$('pp_y').value=P.dly;$('pp_k').value=P.trail?'1':'0';$('pp_m').value=P.days;
+  $('ppf').style.display=P.on?'':'none';
+}
+function readLim(){
+  const n=(id)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0},L=S.lim,P=S.prop;
+  L.on=$('lm_on').checked;L.losses=Math.round(n('lm_l'));L.lossPct=n('lm_p');L.trades=Math.round(n('lm_t'));
+  P.on=$('pp_on').checked;P.name=$('pp_n').value.trim().slice(0,40);P.size=n('pp_s');P.target=n('pp_t');P.dd=n('pp_d');P.dly=n('pp_y');P.trail=$('pp_k').value==='1';P.days=Math.round(n('pp_m'));
+  $('ppf').style.display=P.on?'':'none';save();limUI();drawProp();
+}
+['limc','propcfg'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,readLim)));
+function mkCell(t){
+  const a=t.mk||[],bad=a.filter(x=>x!=='Followed plan'),ok=a.includes('Followed plan');
+  const sm=!a.length?'Tag this trade':(ok?'<span class="chip buy">Followed plan</span>':'<span class="chip sell">'+esc(bad[0])+'</span>'+(bad.length>1?' +'+(bad.length-1):''));
+  return '<td class="mk" data-l="Mistakes"><details data-id="'+t.id+'"'+(MOPEN.has(t.id)?' open':'')+'><summary>'+sm+'</summary><div class="mkc">'
+    +MIST.map((m,i)=>'<button class="s'+(a.includes(m)?' on':'')+(i===0?' ok':'')+'" data-mk="'+t.id+'|'+i+'">'+esc(m)+'</button>').join('')+'</div></details></td>';
+}
+function tgM(id,i){
+  const t=S.trades.find(x=>x.id===id);if(!t)return;
+  let a=(t.mk||[]).slice();const m=MIST[i],has=a.includes(m);
+  if(has)a=a.filter(x=>x!==m);else{if(i===0)a=[];else a=a.filter(x=>x!=='Followed plan');a.push(m)}
+  t.mk=a;save();render();
+}
+$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;const x=b.dataset.mk.split('|');tgM(+x[0],+x[1])});
+$('tb').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.id){const id=+d.dataset.id;d.open?MOPEN.add(id):MOPEN.delete(id)}},true);
+function drawMist(){
+  const d=S.trades.filter(t=>t.closed),tg=d.filter(t=>t.mk&&t.mk.length);
+  let h;
+  if(!tg.length){h='<p class="m" style="margin:0">Tag your trades in <b>Journal</b> (Mistakes column) to see which habits cost you money. Close a trade first so its result counts.</p>'}
+  else{
+    const bad=d.filter(t=>(t.mk||[]).some(x=>x!=='Followed plan')),good=d.filter(t=>(t.mk||[]).includes('Followed plan'));
+    const sum=a=>r(a.reduce((x,t)=>x+t.pl,0),2),wr=a=>a.length?Math.round(a.filter(t=>t.pl>0).length/a.length*100)+'%':'–';
+    const rows=MIST.slice(1).map(m=>{const x=d.filter(t=>(t.mk||[]).includes(m));return {m,n:x.length,s:sum(x)}}).filter(o=>o.n).sort((a,b)=>a.s-b.s);
+    const ov=d.filter(t=>t.ov);
+    h='<div class="mx" style="margin-bottom:12px"><div class="card st"><small>Mistake trades</small><b class="'+cls(sum(bad))+'">'+money(sum(bad))+'</b><small>'+bad.length+' trades, win '+wr(bad)+'</small></div>'
+     +'<div class="card st"><small>Followed plan</small><b class="'+cls(sum(good))+'">'+money(sum(good))+'</b><small>'+good.length+' trades, win '+wr(good)+'</small></div>'
+     +(ov.length?'<div class="card st"><small>Lock overrides</small><b class="'+cls(sum(ov))+'">'+money(sum(ov))+'</b><small>'+ov.length+' trades</small></div>':'')+'</div>';
+    h+=rows.length?'<div class="tw"><table style="min-width:0"><thead><tr><th>Mistake</th><th>Trades</th><th>Net P/L</th><th>Avg</th></tr></thead><tbody>'+rows.map(o=>'<tr><td>'+esc(o.m)+'</td><td>'+o.n+'</td><td class="'+cls(o.s)+'">'+money(o.s)+'</td><td class="'+cls(o.s)+'">'+money(o.s/o.n)+'</td></tr>').join('')+'</tbody></table></div>'
+      +(rows[0].s<0?'<p class="m" style="font-size:13px;margin:10px 0 0">Costliest habit: <b>'+esc(rows[0].m)+'</b> ('+money(rows[0].s)+' over '+rows[0].n+' trades).</p>':''):'';
+  }
+  $('mkb').innerHTML=h;$('mkb2').innerHTML=h;
+}
 
 // ===== password rules =====
 const PWR=[['8+ characters',p=>p.length>=8],['Uppercase (A-Z)',p=>/[A-Z]/.test(p)],['Lowercase (a-z)',p=>/[a-z]/.test(p)],['Number (0-9)',p=>/\d/.test(p)],['Symbol (! @ # $ %)',p=>/[^A-Za-z0-9]/.test(p)]];
@@ -1106,8 +1275,8 @@ async function siSave(){
 }
 const csvQ=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 function tradesCsv(tr){
-  const hd=['Date','Pair','Side','Entry','SL','TP','Lot','Risk %','SL pips','TP pips','Fees','News','News time','Impact','Logic','Exit','Pips','P/L'];
-  return [hd.map(csvQ).join(',')].concat(tr.map(t=>[t.date,t.pair,t.dir>0?'Buy':'Sell',t.entry,t.sl,t.tp,t.lot,t.risk,t.slp,t.tpp,t.fees,t.news,t.nt,t.imp,t.logic,t.exit,t.pips,t.pl].map(csvQ).join(','))).join('\n');
+  const hd=['Date','Pair','Side','Entry','SL','TP','Lot','Risk %','SL pips','TP pips','Fees','News','News time','Impact','Logic','Exit','Pips','P/L','Mistakes','Override'];
+  return [hd.map(csvQ).join(',')].concat(tr.map(t=>[t.date,t.pair,t.dir>0?'Buy':'Sell',t.entry,t.sl,t.tp,t.lot,t.risk,t.slp,t.tpp,t.fees,t.news,t.nt,t.imp,t.logic,t.exit,t.pips,t.pl,(t.mk||[]).join('; '),t.ov?'Yes':''].map(csvQ).join(','))).join('\n');
 }
 $('admin').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!isAdmin())return;
@@ -1154,6 +1323,8 @@ function normPB(){
   const p=S.pb&&typeof S.pb==='object'?S.pb:{};
   S.pb={rules:String(p.rules||''),items:Array.isArray(p.items)?p.items:[],checks:p.checks&&typeof p.checks==='object'?p.checks:{date:'',done:{}},pre:p.pre&&typeof p.pre==='object'?p.pre:{},notes:Array.isArray(p.notes)?p.notes:[],shots:Array.isArray(p.shots)?p.shots:[]};
   if(!S.pb.checks.done)S.pb.checks.done={};
+  S.lim=Object.assign({on:true,losses:2,lossPct:0,trades:0},S.lim&&typeof S.lim==='object'?S.lim:{});
+  S.prop=Object.assign({on:false,name:'',size:0,target:8,dd:10,dly:5,trail:false,days:0},S.prop&&typeof S.prop==='object'?S.prop:{});
 }
 function parseRules(txt){
   const out=[],seen={};let g='';
