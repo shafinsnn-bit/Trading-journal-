@@ -7,7 +7,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/1242x2208.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:768px) and (device-height:1024px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/1536x2048.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:810px) and (device-height:1080px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/1620x2160.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/1640x2360.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/2048x2732.png">
 <link rel="icon" href="icons/icon-192.png">
 <style>
 :root{--bg:#f3f5fb;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--ac:#ea580c;--ac2:#f59e0b;--g:#059669;--r:#e11d48;--in:#f1f5f9;--w:#b45309;--sh:0 6px 24px rgba(15,23,42,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -278,6 +296,19 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
  .ck.me{grid-column:1/-1}
  .ckn .m{display:none}
 }
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+*{-webkit-tap-highlight-color:transparent}
+button,select{-webkit-touch-callout:none;touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
+@supports(-webkit-touch-callout:none){
+ input,select,textarea{font-size:16px}
+ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:42px;text-align:left}
+ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+}
+#iosb{border-left:4px solid var(--ac);margin-bottom:12px}
+#iosb .row{justify-content:space-between;flex-wrap:nowrap;gap:12px;font-size:13px}
+.iosl{padding-left:20px;margin:6px 0 0;line-height:1.8;font-size:14px}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -292,12 +323,14 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 <div id="lvw" style="display:none"><div class="fl"><label>Verification code</label><input id="lvc" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="------" style="text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;padding:12px 10px"></div><p class="m" style="font-size:12px;margin:0 0 10px;line-height:1.6">Check your inbox and spam folder. The code is valid for about an hour.</p><div class="row" style="justify-content:center;margin-bottom:10px"><button class="s" id="lrs">Send new code</button><button class="s" id="lvb">Wrong email?</button></div></div>
 <button id="lgo" style="width:100%"></button><div class="n" id="le" style="min-height:20px;margin-top:8px;font-size:13px"></div>
 <div id="lgw" style="display:none"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div><p class="m" id="gm" style="font-size:12px;margin:6px 0 0"></p></div>
+<p class="m" id="iosh" hidden style="font-size:12px;margin:8px 0">On iPhone or iPad: tap <b>Share</b> then <b>Add to Home Screen</b> to install this as an app.</p>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
 <div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 18</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
+<div class="card" id="iosb" hidden><div class="row"><span><b>Install on your iPhone:</b> tap <b>Share</b> (square with arrow), then <b>Add to Home Screen</b>.</span><button class="s" id="iosx">Got it</button></div></div>
 <div class="app"><div class="tabs"><i id="tind"></i><button data-t="dash">Dashboard</button><button data-t="plan">Playbook</button><button data-t="calc">Calculator</button><button data-t="journal">Journal</button><button data-t="stats">Stats</button><button data-t="backup">Backup</button><button data-t="settings">Settings</button><button data-t="profile">Profile</button></div><div class="main">
 
 <div class="tab" data-t="dash">
@@ -377,6 +410,8 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 <div class="card tab" data-t="settings"><h2>Settings</h2>
 <div class="setrow"><div><b>Theme</b><div class="m" style="font-size:12px">Dark, light, or follow your device.</div></div><div class="atabs" id="thm"><button class="s" data-th="dark">🌙 Dark</button><button class="s" data-th="light">☀️ Light</button><button class="s" data-th="system">💻 System</button></div></div>
 </div>
+<div class="card tab" data-t="settings" id="iosc" hidden><h2>Install on iPhone / iPad</h2>
+<ol class="iosl"><li>Open this website in <b>Safari</b> (Chrome on iPhone also works on iOS 16.4 or newer).</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Journal</b> from your home screen. It runs full screen like a normal app.</li></ol></div>
 <div class="card tab" data-t="settings"><h2>Cloud sync</h2>
 <div class="setrow"><div><b id="syncs">–</b><div class="m" style="font-size:12px">Your journal is saved to your account online, so it follows you to any device. The site admin can see it.</div></div><button class="s" id="syncnow">Sync now</button></div>
 </div>
@@ -395,6 +430,17 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 </div></div>
 </div>
 <script src="config.js"></script>
+<script>
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var STANDALONE=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);
+if(IOS)document.documentElement.classList.add('ios');
+if(IOS&&!STANDALONE){
+  document.getElementById('iosh').hidden=false;document.getElementById('iosc').hidden=false;
+  var seen=false;try{seen=localStorage.getItem('tjiosb')==='1'}catch(e){}
+  if(!seen)document.getElementById('iosb').hidden=false;
+  document.getElementById('iosx').onclick=function(){document.getElementById('iosb').hidden=true;try{localStorage.setItem('tjiosb','1')}catch(e){}};
+}
+</script>
 <script>
 const $=id=>document.getElementById(id);
 //<core>
@@ -616,7 +662,11 @@ $('start').value=S.start;
 $('start').addEventListener('input',()=>{const v=parseFloat($('start').value);if(!isNaN(v)){S.start=v;save();render()}});
 $('reset').onclick=()=>{if($('reset').dataset.c){S.trades=[];save();render();$('reset').textContent='Clear all';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Click again to confirm'}};
 
-function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function dl(name,text,type){
+  const legacy=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  if(IOS&&STANDALONE&&navigator.canShare&&navigator.share){try{const f=new File([text],name,{type});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(e=>{if(!e||e.name!=='AbortError')legacy()});return}}catch(e){}}
+  legacy();
+}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $('expj').onclick=()=>{dl('trading-journal-'+stamp()+'.json',JSON.stringify(S,null,1),'application/json');$('bmsg').textContent='Backup downloaded.'};
 $('expc').onclick=()=>{
