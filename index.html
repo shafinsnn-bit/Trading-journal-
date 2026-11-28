@@ -245,6 +245,17 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 @keyframes pls{50%{transform:scale(1.5);opacity:.55}}
 /* entrance for dashboard cards */
 .stats>.st{animation:up .5s ease both}.stats>.st:nth-child(2){animation-delay:.05s}.stats>.st:nth-child(3){animation-delay:.1s}.stats>.st:nth-child(4){animation-delay:.15s}.stats>.st:nth-child(5){animation-delay:.2s}
+
+.clkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ck{border:1px solid var(--bd);border-left:3px solid var(--mut);border-radius:6px;padding:10px 12px;background:var(--in);transition:border-color .3s,background .3s}
+.ck.on{border-left-color:var(--g);background:linear-gradient(90deg,color-mix(in srgb,var(--g) 10%,var(--in)),var(--in))}
+.ck.me{border-left-color:var(--ac)}
+.ckh{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ckt{font-size:27px;font-weight:700;letter-spacing:-.01em;margin-top:4px}
+.ckd{font-size:11.5px;color:var(--mut)}.ckn{font-size:12px;margin-top:5px;line-height:1.4}.ckn.u{padding-top:5px;border-top:1px dashed var(--bd)}
+.best{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:13.5px;line-height:1.5;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent)}
+.best.live{border-color:color-mix(in srgb,var(--g) 55%,var(--bd));background:linear-gradient(90deg,color-mix(in srgb,var(--g) 16%,transparent),transparent)}
+@media(max-width:640px){.clkg{grid-template-columns:1fr 1fr;gap:8px}.ckt{font-size:20px}.ck{padding:8px 10px}}
 /* phone */
 @media(max-width:640px){.card{border-radius:var(--rs)}.tabs{border-radius:10px 10px 0 0}.tabs button,.tabs button.on{border-radius:6px}h2{font-size:11.5px}.st b{font-size:19px}body:before{background-size:32px 32px}}
 @media(prefers-reduced-motion:reduce){.ses i.on:before,.stats>.st{animation:none!important}}
@@ -263,7 +274,7 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 <div id="lgw" style="display:none"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div><p class="m" id="gm" style="font-size:12px;margin:6px 0 0"></p></div>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 15</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
+<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 16</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
@@ -271,6 +282,7 @@ tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,
 
 <div class="tab" data-t="dash">
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Dashboard</h2><div class="row"><button class="s" id="dall">All trades</button><button id="dnew">+ New trade</button></div></div>
+<div class="card" id="clkc"><h2>Market clocks &amp; best time to trade</h2><div class="clkg" id="clkg"></div><div class="best" id="best"></div></div>
 <div class="stats">
 <div class="card st"><small>Starting balance ($)</small><input id="start" type="number" step="any"></div>
 <div class="card st"><small>Current balance</small><b id="cur">–</b></div>
@@ -1322,9 +1334,45 @@ buildPairs();$('risk').value=SITE.risk;$('rr').value=SITE.rr;
 applySite();loadCfg();render();tab(t0||'dash');
 boot();
 
-(function(){const E=$('ses');if(!E)return;
- const SS=[['Sydney',22,7],['Tokyo',0,9],['London',8,17],['New York',13,22]];
- function tick(){const d=new Date(),h=d.getUTCHours()+d.getUTCMinutes()/60,p=n=>String(n).padStart(2,'0');
-  E.innerHTML='<span class="clk">'+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())+' UTC</span>'+SS.map(s=>{const on=s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2];return '<i class="'+(on?'on':'')+'" title="'+s[0]+' '+p(s[1])+':00-'+p(s[2])+':00 UTC">'+s[0]+'</i>'}).join('')}
+(function(){
+ const H=$('ses'),G=$('clkg'),B=$('best');
+ const Z=[{n:'Sydney',tz:'Australia/Sydney',o:7,c:16},{n:'Tokyo',tz:'Asia/Tokyo',o:9,c:18},{n:'London',tz:'Europe/London',o:8,c:17},{n:'New York',tz:'America/New_York',o:8,c:17}];
+ const loc=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'UTC';
+ const F={},WD={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0},p2=n=>String(n).padStart(2,'0');
+ const fmt=tz=>F[tz]||(F[tz]=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour12:false,weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+ function lt(tz,d){const p={};fmt(tz).formatToParts(d).forEach(x=>{p[x.type]=x.value});return{dow:WD[p.weekday],t:(+p.hour%24)*3600+(+p.minute)*60+(+p.second)}}
+ function isOpen(z,d){const l=lt(z.tz,d);return l.dow>=1&&l.dow<=5&&l.t>=z.o*3600&&l.t<z.c*3600}
+ function st(tz,o,c,d){const l=lt(tz,d),O=o*3600,C=c*3600,wk=l.dow>=1&&l.dow<=5;
+  if(wk&&l.t>=O&&l.t<C)return{on:true,s:C-l.t};
+  let k=(wk&&l.t<O)?0:1;while(true){const w=(l.dow+k)%7;if(w>=1&&w<=5)break;k++}
+  return{on:false,s:k*86400+O-l.t}}
+ function fd(s){s=Math.max(0,Math.round(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m '+s%60+'s'}
+ function off(tz,d){const l=lt(tz,d);let o=l.t-(d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds());while(o>14*3600)o-=86400;while(o<-12*3600)o+=86400;return o}
+ function offs(o){const s=o<0?'-':'+',a=Math.abs(o);return 'UTC'+s+Math.floor(a/3600)+(a%3600?':'+p2(a%3600/60):'')}
+ const nm={'Australia/Sydney':{10:'AEST',11:'AEDT'},'Asia/Tokyo':{9:'JST'},'Europe/London':{0:'GMT',1:'BST'},'America/New_York':{'-5':'EST','-4':'EDT'}};
+ function abbr(tz,d){const o=off(tz,d),m=nm[tz];return (m&&m[o/3600]?m[o/3600]+' · ':'')+offs(o)}
+ const both=d=>isOpen(Z[2],d)&&isOpen(Z[3],d);
+ let ov=null,ovT=0;
+ function overlap(now){const t=now.getTime();let s=t,e;
+  if(both(now)){while(both(new Date(s-60000)))s-=60000;e=t;while(both(new Date(e)))e+=60000;return{on:true,s,e}}
+  for(let i=0;i<4320&&!both(new Date(s));i++)s+=60000;e=s;while(both(new Date(e)))e+=60000;return{on:false,s,e}}
+ const hm=ms=>new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ const dhm=ms=>{const n=new Date(),x=new Date(ms),same=n.toDateString()===x.toDateString();return (same?'today ':x.toLocaleDateString([],{weekday:'short'})+' ')+hm(ms)};
+ function tick(){
+  const now=new Date(),u=now.getUTCHours()*3600+now.getUTCMinutes()*60+now.getUTCSeconds();
+  if(H)H.innerHTML='<span class="clk">'+p2(now.getUTCHours())+':'+p2(now.getUTCMinutes())+':'+p2(now.getUTCSeconds())+' UTC</span>'+Z.map(z=>'<i class="'+(isOpen(z,now)?'on':'')+'">'+z.n+'</i>').join('');
+  if(!G)return;
+  const card=(z)=>{const l=lt(z.tz,now),s=st(z.tz,z.o,z.c,now),d=now.toLocaleDateString('en-GB',{timeZone:z.tz,weekday:'short',day:'numeric',month:'short'});
+   let extra='';
+   if(z.tz==='America/New_York'){const x=st(z.tz,9.5,16,now);extra='<div class="ckn u">US stocks (NYSE) 9:30–16:00 ET: <b class="'+(x.on?'p':'')+'">'+(x.on?'Open':'Closed')+'</b> · '+(x.on?'closes':'opens')+' in '+fd(x.s)+'</div>'}
+   return '<div class="ck '+(s.on?'on':'')+'"><div class="ckh"><span>'+z.n+'</span><span class="chip '+(s.on?'buy':'')+'">'+(s.on?'Open':'Closed')+'</span></div><div class="ckt">'+p2(Math.floor(l.t/3600))+':'+p2(Math.floor(l.t%3600/60))+':'+p2(l.t%60)+'</div><div class="ckd">'+d+' · '+abbr(z.tz,now)+'</div><div class="ckn">'+(s.on?'closes':'opens')+' in '+fd(s.s)+' <span class="m">('+z.o+':00–'+z.c+':00 local)</span></div>'+extra+'</div>'};
+  const mine=()=>{const l=lt(loc,now);return '<div class="ck me"><div class="ckh"><span>Your time</span><span class="chip">Local</span></div><div class="ckt">'+p2(Math.floor(l.t/3600))+':'+p2(Math.floor(l.t%3600/60))+':'+p2(l.t%60)+'</div><div class="ckd">'+now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · '+offs(off(loc,now))+'</div><div class="ckn m">'+esc(loc.replace('_',' '))+'</div></div>'};
+  G.innerHTML=Z.map(card).join('')+mine();
+  if(B){if(!ov||now-ovT>30000){ov=overlap(now);ovT=+now}
+   const wk=ov;B.className='best'+(wk.on?' live':'');
+   B.innerHTML=wk.on?'<b>● London–New York overlap is LIVE</b>: the busiest, most liquid part of the day (best for EURUSD, GBPUSD and gold). Ends in <b>'+fd((wk.e-now)/1000)+'</b> at '+hm(wk.e)+' your time.'
+    :'<b>Next London–New York overlap:</b> '+dhm(wk.s)+' – '+hm(wk.e)+' your time, starts in <b>'+fd((wk.s-now)/1000)+'</b>. This is usually the best window to trade.'}
+ }
+ window._mk={st,isOpen,Z,overlap,fd,both};
  tick();setInterval(tick,1000)})();
 </script></body></html>
