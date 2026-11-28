@@ -1,7 +1,8 @@
-TRADING JOURNAL v15  (design refresh on top of v14: online accounts, admin, playbook, screenshots)
+TRADING JOURNAL v16  (market clocks on the dashboard, on top of the v15 design)
 Files: index.html, config.js, supabase-setup.sql, manifest.json, sw.js, .nojekyll, bg.jpg, logo.png, icons/
 
-The page header must say "version 15". If it does not, you are seeing an old copy.
+The page header must say "version 16". If it does not, you are seeing an old copy.
+- NEW in v16: Market clocks at the top of the Dashboard (Sydney, Tokyo, London, New York and your own time) with open/closed status and countdowns, the US stock market (NYSE 9:30-16:00 ET) line, and the next London-New York overlap shown in your local time. Daylight saving is handled automatically.
 - NEW in v15: full-width left-aligned layout, sharper corners, left sidebar rail, richer shades, two-column dashboard, live market-sessions clock (Sydney/Tokyo/London/New York, UTC) and a gridded equity chart. No setup changes needed.
 
 WHAT CHANGED
