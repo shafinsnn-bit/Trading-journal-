@@ -178,6 +178,76 @@ input[type=range]{padding:0;height:28px}
  #jt td.dx{position:absolute;top:8px;right:8px}#jt td.dx:before{content:none}
  #jt td.rs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#jt td.rs:before{grid-column:1/-1}#jt td.rs input{width:100%;margin:0}#jt td.rs button{grid-column:1/-1;width:100%}
 }
+
+/* ===== v15 design layer ===== */
+:root{--bg:#eef1f7;--card:#fff;--tx:#0b1220;--mut:#5b6678;--bd:#d9e0ec;--in:#f3f5fa;--sh:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px rgba(15,23,42,.07);--rad:8px;--rs:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a12;--card:#0d1423;--tx:#e8edf7;--mut:#8591a9;--bd:#1b2540;--in:#090f1c;--sh:0 1px 0 rgba(255,255,255,.045) inset,0 12px 32px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#060a12;--card:#0d1423;--tx:#e8edf7;--mut:#8591a9;--bd:#1b2540;--in:#090f1c;--sh:0 1px 0 rgba(255,255,255,.045) inset,0 12px 32px rgba(0,0,0,.45)}
+body{font-family:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.005em;background:radial-gradient(1100px 520px at 8% -12%,color-mix(in srgb,var(--ac) 20%,transparent),transparent),radial-gradient(900px 480px at 100% 0,color-mix(in srgb,var(--ac2) 12%,transparent),transparent),linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 90%,#000));background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(127,140,170,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,140,170,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 30% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse at 30% 0,#000,transparent 75%)}
+/* radii: sharper */
+.card{border-radius:var(--rad);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 94%,#fff),var(--card));border-color:var(--bd);transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:color-mix(in srgb,var(--ac) 38%,var(--bd))}
+input,select,textarea,button{border-radius:var(--rs)}
+input,select,textarea{background:var(--in);box-shadow:0 1px 2px rgba(0,0,0,.25) inset;padding:9px 10px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 45%,transparent)}
+button{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 14px color-mix(in srgb,var(--ac) 30%,transparent);letter-spacing:.01em}
+button.s{box-shadow:none;background:color-mix(in srgb,var(--in) 100%,transparent)}
+button.s:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.res{border-radius:var(--rad);border:1px solid var(--bd);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--in)),var(--in) 70%)}
+.vis{border-radius:3px;height:8px}.bar,.bar i{border-radius:3px}
+.chip{border-radius:4px;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em;padding:2px 7px}
+.ckrow,.note,.shotcard,.pendg img{border-radius:var(--rs)}
+.usr{border-radius:var(--rs);padding:3px 10px 3px 4px}.ui{border-radius:5px}.uav{border-radius:5px}
+.hl{border-radius:7px}.lg{border-radius:12px!important}
+/* headings and figures */
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--mut);display:flex;align-items:center;gap:9px;font-weight:700}
+h2:before{content:"";width:3px;height:13px;border-radius:1px;background:linear-gradient(var(--ac),var(--ac2));flex:none}
+[data-t=dash]>.row>h2{font-size:16px;text-transform:none;letter-spacing:0;color:var(--tx)}
+.st{background:radial-gradient(150px 90px at 100% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent),linear-gradient(180deg,color-mix(in srgb,var(--card) 94%,#fff),var(--card))}
+.st:before{height:2px;width:36%;background:linear-gradient(90deg,var(--ac),transparent)}
+.st small{text-transform:uppercase;letter-spacing:.09em;font-size:10.5px;font-weight:600;margin-bottom:4px}
+.st b{font-size:23px;letter-spacing:-.02em;font-weight:700}
+.p{text-shadow:0 0 16px color-mix(in srgb,var(--g) 45%,transparent)}.n{text-shadow:0 0 16px color-mix(in srgb,var(--r) 40%,transparent)}
+label{text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;font-weight:600}
+/* tables */
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:8px;background:color-mix(in srgb,var(--in) 70%,transparent);position:sticky;top:0}
+td{padding:8px}
+tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.tw{border-radius:var(--rs)}
+/* header bar + full width layout (desktop) */
+.ses{display:none}
+@media(min-width:641px){
+ .w{max-width:none;margin:0;padding:0 26px 40px}
+ .hd{position:sticky;top:0;z-index:30;margin:0 -26px 20px;padding:11px 26px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--bd);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+ .hd h1{font-size:19px;letter-spacing:.01em}.hl{width:34px;height:34px}
+ .ses{display:flex;align-items:center;gap:6px;margin:0 auto 0 28px;font-size:11px}
+ .ses .clk{font-weight:700;letter-spacing:.06em;color:var(--tx);padding-right:8px;margin-right:2px;border-right:1px solid var(--bd)}
+ .ses i{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--bd);border-radius:4px;background:var(--in);font-style:normal;color:var(--mut);font-weight:600;letter-spacing:.04em}
+ .ses i:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.5}
+ .ses i.on{color:var(--tx);border-color:color-mix(in srgb,var(--g) 45%,var(--bd))}
+ .ses i.on:before{background:var(--g);opacity:1;box-shadow:0 0 8px var(--g);animation:pls 1.8s ease-in-out infinite}
+ .app{gap:22px}
+ .tabs{flex:0 0 212px;top:calc(env(safe-area-inset-top,0px) + 78px);padding:10px 8px;border-radius:var(--rad);gap:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,#fff),color-mix(in srgb,var(--card) 96%,transparent));box-shadow:var(--sh)}
+ .tabs button{height:38px;padding:0 12px;border-radius:5px;font-size:13.5px;font-weight:600;letter-spacing:.015em;color:var(--mut);box-shadow:none;transition:color .2s}
+ .tabs button:hover{color:var(--tx);transform:none;opacity:1}
+ .tabs button.on{color:var(--tx)}
+ .tabs button:before{width:7px;height:7px;border-width:1.5px}
+ .tabs button[data-t=backup]{margin-top:12px}
+ .tabs button[data-t=backup]:after{content:"";position:absolute;left:10px;right:10px;top:-7px;height:1px;background:var(--bd)}
+ #tind{left:8px;right:8px;border-radius:5px;border:0;border-left:3px solid var(--ac);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 26%,transparent),color-mix(in srgb,var(--ac) 4%,transparent))}
+ [data-t=dash]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-content:start}
+ [data-t=dash]>*{grid-column:1/-1;margin:0!important}
+ [data-t=dash]>.stats{margin:0!important}
+}
+@media(min-width:1180px){[data-t=dash]>.c6{grid-column:span 6}}
+@media(min-width:1500px){.stats{grid-template-columns:repeat(5,1fr)}}
+@keyframes pls{50%{transform:scale(1.5);opacity:.55}}
+/* entrance for dashboard cards */
+.stats>.st{animation:up .5s ease both}.stats>.st:nth-child(2){animation-delay:.05s}.stats>.st:nth-child(3){animation-delay:.1s}.stats>.st:nth-child(4){animation-delay:.15s}.stats>.st:nth-child(5){animation-delay:.2s}
+/* phone */
+@media(max-width:640px){.card{border-radius:var(--rs)}.tabs{border-radius:10px 10px 0 0}.tabs button,.tabs button.on{border-radius:6px}h2{font-size:11.5px}.st b{font-size:19px}body:before{background-size:32px 32px}}
+@media(prefers-reduced-motion:reduce){.ses i.on:before,.stats>.st{animation:none!important}}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -193,7 +263,7 @@ input[type=range]{padding:0;height:28px}
 <div id="lgw" style="display:none"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div><p class="m" id="gm" style="font-size:12px;margin:6px 0 0"></p></div>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 14</small></h1><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
+<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small style="font-size:12px;font-weight:400">version 15</small></h1><div class="ses" id="ses"></div><div class="row" style="gap:6px"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><span class="usr" id="usr" title="Edit profile"><i class="ui"></i><img id="uav" class="uav" hidden alt=""><span id="who"></span></span><button class="s" id="adm" title="Admin panel" style="display:none">🛠 Admin panel</button><button class="s" id="bgbtn" title="Background image">🖼</button><button class="s" id="th" title="Light / dark">🌗</button></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
@@ -209,11 +279,11 @@ input[type=range]{padding:0;height:28px}
 <div class="card st"><small>Total pips</small><b id="tp">–</b></div>
 </div>
 <div class="card pbbar" id="pbbar2"></div>
-<div class="card" id="plc"><h2>Profit &amp; Loss</h2><div id="plb"></div><div class="mx" id="plm" style="margin:12px 0 0"></div></div>
-<div class="card"><h2>Equity curve</h2><div id="eq2"></div></div>
+<div class="card c6" id="plc"><h2>Profit &amp; Loss</h2><div id="plb"></div><div class="mx" id="plm" style="margin:12px 0 0"></div></div>
+<div class="card c6"><h2>Equity curve</h2><div id="eq2"></div></div>
 <div class="mx" id="mx2"></div>
-<div class="card"><h2>Recent trades</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Pips</th><th>P/L</th></tr></thead><tbody id="recent"></tbody></table></div><p class="m" id="dcount" style="font-size:12px;margin:8px 0 0"></p></div>
-<div class="card"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk2"></tbody></table></div></div>
+<div class="card c6"><h2>Recent trades</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Pips</th><th>P/L</th></tr></thead><tbody id="recent"></tbody></table></div><p class="m" id="dcount" style="font-size:12px;margin:8px 0 0"></p></div>
+<div class="card c6"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk2"></tbody></table></div></div>
 </div>
 
 <div class="card tab pbbar off" data-t="calc" id="pbbar"></div>
@@ -558,12 +628,12 @@ function drawStats(){
   const d=[...S.trades].reverse().filter(t=>t.closed);
   let run=S.start,pts=[S.start],peak=S.start,dd=0;
   d.forEach(t=>{run=r(run+t.pl,2);pts.push(run);peak=Math.max(peak,run);dd=Math.max(dd,peak-run)});
-  const W=600,H=220,P=34,lo=Math.min(...pts),hi=Math.max(...pts),rg=(hi-lo)||1;
+  const W=640,H=230,P=40,lo=Math.min(...pts),hi=Math.max(...pts),rg=(hi-lo)||1;
   const X=i=>P+(pts.length>1?i*(W-2*P)/(pts.length-1):0),Y=v=>H-P-(v-lo)/rg*(H-2*P);
   let eqh=()=>'<p class="m">Close a trade to see your equity curve.</p>';
   if(d.length){
     const ln=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
-    eqh=g=>`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:260px"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><line x1="${P}" x2="${W-P}" y1="${Y(S.start)}" y2="${Y(S.start)}" stroke="var(--bd)" stroke-dasharray="4 4"/><path d="${ln} L${X(pts.length-1)} ${H-P} L${X(0)} ${H-P}Z" fill="url(#${g})"/><path class="ln" d="${ln}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${v>=S.start?'var(--g)':'var(--r)'}"><title>${money(v)}</title></circle>`).join('')}<text x="${P}" y="14" fill="var(--mut)" font-size="11">${money(hi)}</text><text x="${P}" y="${H-8}" fill="var(--mut)" font-size="11">${money(lo)}</text></svg>`;
+    eqh=g=>`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:300px"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(k=>{const v=lo+rg*k/3,y=Y(v);return `<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="var(--bd)" stroke-width=".6" opacity=".8"/><text x="${W-P+4}" y="${y+3}" fill="var(--mut)" font-size="9">${money(v)}</text>`}).join('')}<line x1="${P}" x2="${W-P}" y1="${Y(S.start)}" y2="${Y(S.start)}" stroke="var(--bd)" stroke-dasharray="4 4"/><path d="${ln} L${X(pts.length-1)} ${H-P} L${X(0)} ${H-P}Z" fill="url(#${g})"/><path class="ln" d="${ln}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===pts.length-1?5:3}" fill="${v>=S.start?'var(--g)':'var(--r)'}" stroke="var(--card)" stroke-width="1.5"><title>${money(v)}</title></circle>`).join('')}<text x="${P}" y="14" fill="var(--mut)" font-size="11">${money(hi)}</text><text x="${P}" y="${H-8}" fill="var(--mut)" font-size="11">${money(lo)}</text></svg>`;
   }
   $('eq').innerHTML=eqh('gr');$('eq2').innerHTML=eqh('gr2');
   const w=d.filter(t=>t.pl>0),l=d.filter(t=>t.pl<0),gw=w.reduce((a,t)=>a+t.pl,0),gl=-l.reduce((a,t)=>a+t.pl,0),net=r(gw-gl,2);
@@ -1251,4 +1321,10 @@ if(CUR)hideLock();else showLock();
 buildPairs();$('risk').value=SITE.risk;$('rr').value=SITE.rr;
 applySite();loadCfg();render();tab(t0||'dash');
 boot();
+
+(function(){const E=$('ses');if(!E)return;
+ const SS=[['Sydney',22,7],['Tokyo',0,9],['London',8,17],['New York',13,22]];
+ function tick(){const d=new Date(),h=d.getUTCHours()+d.getUTCMinutes()/60,p=n=>String(n).padStart(2,'0');
+  E.innerHTML='<span class="clk">'+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())+' UTC</span>'+SS.map(s=>{const on=s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2];return '<i class="'+(on?'on':'')+'" title="'+s[0]+' '+p(s[1])+':00-'+p(s[2])+':00 UTC">'+s[0]+'</i>'}).join('')}
+ tick();setInterval(tick,1000)})();
 </script></body></html>
