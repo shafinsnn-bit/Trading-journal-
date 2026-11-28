@@ -1,0 +1,17 @@
+EMAIL VERIFICATION CODE (Supabase email template)
+
+1. Supabase > Authentication > Sign In / Providers > Email: turn "Confirm email" ON.
+2. Supabase > Authentication > Emails (or Email Templates) > "Confirm signup".
+3. Subject:  Your verification code
+4. Message body (HTML), replace everything with:
+
+<h2>Confirm your email</h2>
+<p>Your verification code is:</p>
+<h1 style="letter-spacing:6px;font-size:34px">{{ .Token }}</h1>
+<p>It expires in about an hour. If you did not create an account, you can ignore this email.</p>
+
+5. Save.
+
+IMPORTANT: the free built-in Supabase email sender is for testing. It only sends to people in your Supabase team and allows only a few emails per hour.
+To send codes to ANY friend, set up your own SMTP: Supabase > Authentication > Emails > SMTP Settings.
+Free options: Brevo (300 emails/day), Resend (needs your own domain), or Gmail (turn on 2-step verification, create an "App password", host smtp.gmail.com, port 465, your Gmail address as user).
