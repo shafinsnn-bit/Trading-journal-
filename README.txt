@@ -1,7 +1,9 @@
-TRADING JOURNAL v21
+TRADING JOURNAL v23
 Files: index.html, config.js, supabase-setup.sql, manifest.json, sw.js, .nojekyll, bg.jpg, logo.png, icons/
 
-The page header must say "v21". If it does not, you are seeing an old copy.
+The page header must say "v23". If it does not, you are seeing an old copy.
+- NEW in v23: new design copied from your Helios reference: near-black sidebar with a mauve gradient active item and line icons, plum-grey glass workspace, black rounded cards, pill buttons, Welcome header with your name, bell and settings buttons, and a new Account performance chart with 1W/1M/3M/6M/1Y/All filters. Poppins font loads from Google Fonts (needs internet). Light theme is a soft lilac version of the same design. No setup changes needed.
+- NEW in v22: new colour palette taken from your reference site: deep green (#004323), emerald buttons (#15a463 to #22b170), warm off-white (#f8f7f4) in light mode, flat clean cards, no photo background by default. Admin > Site settings > Accent now offers Emerald (default) plus Ember (the old orange), Blue, Green, Purple and Red. Your old background choice is reset once; pick a photo again in Backup > Background if you want one.
 - ALSO in v18: iPhone / iPad app mode. Launch splash screen, status-bar and keyboard fixes, an "Add to Home Screen" guide (login page, a banner, and Settings), and exports use the iPhone share sheet (Save to Files) when installed.
 - NEW in v18: email verification code (OTP). After sign-up the page asks for the 6-digit code emailed to the person (with resend and a cooldown). Setup is in email-otp-template.txt: turn "Confirm email" ON in Supabase, paste the template, and use your own SMTP so emails reach everyone. If you leave "Confirm email" OFF, nothing changes and no code is asked.
 - NEW in v17: phone navigation is now a floating text-only bar (no emoji icons) that slides to the active tab; header buttons on phones are plain text labels.

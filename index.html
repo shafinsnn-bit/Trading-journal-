@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trading Journal</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#004323">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal">
@@ -432,6 +433,99 @@ h1,.hd h1,.lk>h1{background:none;color:var(--tx);-webkit-text-fill-color:var(--t
 #lock{background:color-mix(in srgb,var(--bg) 78%,transparent)}.o3{background:#0f7a4a}
 .chip{border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
 ::selection{background:color-mix(in srgb,var(--ac) 35%,transparent)}
+
+/* ===== v23: Helios-style dark plum design ===== */
+:root{--page:#e3dde3;--wk:linear-gradient(160deg,#f3eef3,#e7dfe7);--bg:#ece6ec;--card:#ffffff;--card2:#f6f1f6;--tx:#1d1a1e;--mut:#6f6870;--bd:rgba(40,25,40,.12);--in:#f3eff3;--ac:#9b6d97;--ac2:#b88ab3;--g:#15915a;--r:#d63c5a;--w:#a16207;--eql:#8a5d86;--sh:0 10px 30px rgba(60,40,60,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#050505;--wk:radial-gradient(900px 520px at 40% 8%,rgba(139,112,136,.6),transparent 70%),radial-gradient(700px 520px at 100% 55%,rgba(96,78,92,.4),transparent 70%),linear-gradient(160deg,#4b4549,#3a3639 48%,#2f2c2e);--bg:#3a3639;--card:#0b090b;--card2:#16151d;--tx:#f3eff3;--mut:#9a929a;--bd:rgba(255,255,255,.09);--in:#131014;--ac:#a77ba3;--ac2:#c28bbb;--g:#4ade80;--r:#ff7b8b;--w:#f2c94c;--eql:#dcc6d8;--sh:0 18px 44px rgba(0,0,0,.38)}}
+:root[data-theme="dark"]{--page:#050505;--wk:radial-gradient(900px 520px at 40% 8%,rgba(139,112,136,.6),transparent 70%),radial-gradient(700px 520px at 100% 55%,rgba(96,78,92,.4),transparent 70%),linear-gradient(160deg,#4b4549,#3a3639 48%,#2f2c2e);--bg:#3a3639;--card:#0b090b;--card2:#16151d;--tx:#f3eff3;--mut:#9a929a;--bd:rgba(255,255,255,.09);--in:#131014;--ac:#a77ba3;--ac2:#c28bbb;--g:#4ade80;--r:#ff7b8b;--w:#f2c94c;--eql:#dcc6d8;--sh:0 18px 44px rgba(0,0,0,.38)}
+body{font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--page);letter-spacing:0}
+body:before{display:none}
+.w{background:var(--wk)}
+.hasbg .w{background:transparent}
+.card,.tabs{border:1px solid var(--bd);border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:22px}
+.card:hover{border-color:rgba(255,255,255,.16)}
+.hasbg .card{background:color-mix(in srgb,var(--card) 82%,transparent)}
+h2{font-size:18px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx);display:block}
+h2:before{display:none}
+[data-t=dash]>.row:first-child>h2{font-size:18px}
+label{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;color:var(--mut)}
+input,select,textarea{background:var(--in);border:1px solid var(--bd);border-radius:14px;padding:11px 14px;color:var(--tx)}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+button{border-radius:999px;background:linear-gradient(90deg,#9f769d,#b988b3);color:#fff;font-weight:500;letter-spacing:0;padding:11px 22px;box-shadow:0 8px 22px rgba(159,118,157,.25)}
+button.s{background:transparent;color:var(--tx);border:1.5px solid color-mix(in srgb,var(--tx) 70%,transparent);font-weight:400;box-shadow:none;padding:8px 18px}
+button.s:hover{background:color-mix(in srgb,var(--tx) 9%,transparent)}
+.atabs button.on,.rvg button.on,.pp button.on{background:linear-gradient(90deg,#86698a,#4b3a4a);color:#fff;border-color:transparent}
+.chip{border-radius:999px;border:1.5px solid color-mix(in srgb,var(--tx) 45%,transparent);background:transparent;text-transform:none;font-size:12px;letter-spacing:0;padding:2px 12px;font-weight:400}
+.chip.buy{color:var(--g);border-color:color-mix(in srgb,var(--g) 55%,transparent)}.chip.sell{color:var(--r);border-color:color-mix(in srgb,var(--r) 55%,transparent)}
+.st{background:radial-gradient(180px 130px at 85% 0,rgba(150,115,147,.34),transparent 72%),var(--card)}
+.st:before{display:none}
+.st small{text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:400;color:var(--tx);margin-bottom:10px}
+.st b{font-size:30px;font-weight:600;letter-spacing:-.01em}
+.mx>.card.st{background:var(--card2);border-radius:20px;padding:16px}.mx>.card.st small{font-size:12.5px;color:var(--mut)}.mx>.card.st b{font-size:22px}
+.res,.ck,.best,.note{background:var(--card2);border:1px solid var(--bd);border-radius:20px}
+.ck.on{background:color-mix(in srgb,var(--g) 8%,var(--card2))}
+.best{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 18%,var(--card2)),var(--card2))}
+th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:var(--mut);background:transparent;border-bottom:1px solid var(--bd)}
+td{border-bottom:1px solid var(--bd)}
+tbody tr:hover{background:color-mix(in srgb,var(--tx) 4%,transparent)}
+.p,.n{text-shadow:none}
+.vis,.vis i{border-radius:99px}
+.eqh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}.eqh h2{margin:0}
+.pp{display:flex;gap:8px;flex-wrap:wrap}.pp button.s{padding:5px 15px;font-size:13px}
+#eq2{margin-top:6px}
+.ses i{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-weight:400;letter-spacing:0}
+.hd h1{color:var(--tx);-webkit-text-fill-color:var(--tx)}
+#lock{background:rgba(40,34,38,.72)}.o1{background:#8a6b87}.o2{background:#6b5368}.o3{background:#4a3a48}
+.lk>h1{-webkit-text-fill-color:var(--tx)}
+@media(min-width:641px){
+ body{background:var(--page)}
+ .w{max-width:none;margin:14px;padding:22px 24px 30px 20px;border-radius:30px;min-height:calc(100vh - 28px);display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:22px;row-gap:0;align-content:start;overflow:visible}
+ .w>*{grid-column:2;min-width:0}
+ .app{display:contents}
+ .main{grid-column:2;min-width:0}
+ .hd{position:static;z-index:auto;margin:0 0 20px;padding:0;background:none;border:0;backdrop-filter:none;box-shadow:none;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+ .hd>h1{display:none}
+ .wel{margin-right:auto}.wt{font-size:30px;font-weight:300;line-height:1.2}.wt em{font-style:normal;color:#e3b2d9}.wel p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+ .hd .ses{margin:6px 0 0}
+ .hr{gap:10px;align-items:center}
+ .cb{width:46px;height:46px;padding:0;border-radius:50%;background:#0b090b;border:1px solid var(--bd);color:#fff;box-shadow:none;display:grid;place-items:center}
+ .cb:hover{background:#1a161a}
+ .usr{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0 0 0 6px;border-radius:0}
+ .usr .uav,.usr .uin{width:46px;height:46px;border-radius:50%;font-size:16px}
+ .ut{display:flex;flex-direction:column;line-height:1.25}#who{font-size:14px;font-weight:500;color:var(--tx)}.ut small{font-size:11.5px;color:var(--mut);font-weight:400}
+ .tabs{grid-column:1;grid-row:1/span 40;position:sticky;top:20px;align-self:start;height:calc(100vh - 68px);overflow-y:auto;flex:none;display:flex;flex-direction:column;gap:6px;padding:26px 14px 20px;background:#0a0a0c;border-radius:26px;box-shadow:none;border:0}
+ .brand{display:flex;align-items:center;gap:12px;padding:0 10px 22px;font-size:17px;font-weight:500;color:#fff;white-space:nowrap}.brand img{width:38px;height:38px;border-radius:11px}
+ .tabs button{height:48px;padding:0 16px 0 14px;border-radius:15px;font-size:15px;font-weight:400;color:#ebe6eb;background:transparent;box-shadow:none;gap:14px}
+ .tabs button:before{width:21px;height:21px;border:0;border-radius:0;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;opacity:.9}
+ .tabs button:hover{background:rgba(255,255,255,.05);color:#fff}
+ .tabs button.on{color:#fff;background:transparent}
+ .tabs button.on:before{background:currentColor;box-shadow:none;opacity:1}
+ .tabs button[data-t=backup]{margin-top:auto}
+ .tabs button[data-t=backup]:after{display:none}
+ #tind{left:10px;right:0;border:0;border-radius:15px 0 0 15px;background:linear-gradient(90deg,#86698a 0%,#4b3a4a 50%,rgba(20,15,19,0) 100%)}
+ .dh{justify-content:flex-start!important;gap:10px}.dh>h2{display:none}
+ .dh .s{background:#0b090b;border:0;padding:12px 26px;font-size:15px;color:#fff}.dh .s:hover{background:#1a161a}
+ [data-t=dash]>.eqc{grid-column:span 12;order:20}[data-t=dash]>#plc{order:21}[data-t=dash]>#mx2{order:30}[data-t=dash]>.c6:not(#plc){order:31}
+ [data-t=dash]>*{order:10}
+}
+@media(min-width:1180px){[data-t=dash]>.eqc{grid-column:span 8}[data-t=dash]>#plc{grid-column:span 4}}
+@media(max-width:640px){
+ .wel,.cb{display:none}.ut small,#umail{display:none}
+ .card{border-radius:20px;padding:16px}
+ .tabs{background:rgba(10,10,12,.92);border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 36px rgba(0,0,0,.55)}.tabs button{color:#d9d3d9}
+ .tabs button.on{background:linear-gradient(90deg,#86698a,#5a4559);color:#fff;box-shadow:none}
+ .brand{display:none}
+ .st b{font-size:24px}
+}
+.tabs button[data-t=dash]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a9 9 0 0 1 9 9'/%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3C/svg%3E")}
+.tabs button[data-t=plan]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4h6v3H9zM8.5 12h7M8.5 16h5'/%3E%3C/svg%3E")}
+.tabs button[data-t=calc]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01'/%3E%3C/svg%3E")}
+.tabs button[data-t=journal]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11'/%3E%3C/svg%3E")}
+.tabs button[data-t=stats]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3'/%3E%3Cpath d='M9 16v-4M12 16V8M15 16v-6'/%3E%3C/svg%3E")}
+.tabs button[data-t=news]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2M7.5 9h5M7.5 12.5h5M7.5 16h3'/%3E%3C/svg%3E")}
+.tabs button[data-t=backup]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v10m0 0-4-4m4 4 4-4M5 19h14'/%3E%3C/svg%3E")}
+.tabs button[data-t=settings]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8'/%3E%3C/svg%3E")}
+.tabs button[data-t=profile]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20a7 7 0 0 1 14 0'/%3E%3C/svg%3E")}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -449,15 +543,15 @@ h1,.hd h1,.lk>h1{background:none;color:var(--tx);-webkit-text-fill-color:var(--t
 <p class="m" id="iosh" hidden style="font-size:12px;margin:8px 0">On iPhone or iPad: tap <b>Share</b> then <b>Add to Home Screen</b> to install this as an app.</p>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v22</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span id="who"></span></span></div></div>
+<div class="hd"><div class="wel"><div class="wt">Welcome, <em id="wname">Trader</em></div><p>Here’s your trading journal overview</p></div><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v23</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><button class="cb" id="hbell" title="Reminders" aria-label="Reminders"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></button><button class="cb" id="hgear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span class="ut"><span id="who"></span><small id="umail"></small></span></span></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
 <div class="card" id="iosb" hidden><div class="row"><span><b>Install on your iPhone:</b> tap <b>Share</b> (square with arrow), then <b>Add to Home Screen</b>.</span><button class="s" id="iosx">Got it</button></div></div>
-<div class="app"><div class="tabs"><i id="tind"></i><button data-t="dash">Dashboard</button><button data-t="plan">Playbook</button><button data-t="calc">Calculator</button><button data-t="journal">Journal</button><button data-t="stats">Stats</button><button data-t="news">News</button><button data-t="backup">Backup</button><button data-t="settings">Settings</button><button data-t="profile">Profile</button></div><div class="main">
+<div class="app"><div class="tabs"><i id="tind"></i><div class="brand"><img src="logo.png" alt=""><span id="ttl2">Trading Journal</span></div><button data-t="dash">Dashboard</button><button data-t="plan">Playbook</button><button data-t="calc">Calculator</button><button data-t="journal">Journal</button><button data-t="stats">Stats</button><button data-t="news">News</button><button data-t="backup">Backup</button><button data-t="settings">Settings</button><button data-t="profile">Profile</button></div><div class="main">
 
 <div class="tab" data-t="dash">
-<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Dashboard</h2><div class="row"><button class="s" id="dall">All trades</button><button id="dnew">+ New trade</button></div></div>
+<div class="row dh" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Dashboard</h2><div class="row"><button class="s" id="dall">All trades</button><button id="dnew">+ New trade</button></div></div>
 <div class="card acbar" id="acb1" style="display:none"></div>
 <div class="card lockc ok" id="lockc" style="display:none"></div>
 <div class="card" id="clkc"><h2>Market clocks &amp; best time to trade</h2><div class="clkg" id="clkg"></div><div class="best" id="best"></div></div>
@@ -472,7 +566,7 @@ h1,.hd h1,.lk>h1{background:none;color:var(--tx);-webkit-text-fill-color:var(--t
 <div class="card rvbar" id="rvb" style="display:none"></div>
 <div class="card" id="propc" style="display:none"></div>
 <div class="card c6" id="plc"><h2>Profit &amp; Loss</h2><div id="plb"></div><div class="mx" id="plm" style="margin:12px 0 0"></div></div>
-<div class="card c6"><h2>Equity curve</h2><div id="eq2"></div></div>
+<div class="card c8 eqc"><div class="eqh"><h2>Account performance</h2><div class="pp" id="eqp"><button class="s" data-p="1W">1W</button><button class="s" data-p="1M">1M</button><button class="s" data-p="3M">3M</button><button class="s" data-p="6M">6M</button><button class="s" data-p="1Y">1Y</button><button class="s on" data-p="All">All</button></div></div><div id="eq2"></div></div>
 <div class="mx" id="mx2"></div>
 <div class="card c6"><h2>Recent trades</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Date</th><th>Pair</th><th>Side</th><th>Pips</th><th>P/L</th></tr></thead><tbody id="recent"></tbody></table></div><p class="m" id="dcount" style="font-size:12px;margin:8px 0 0"></p></div>
 <div class="card c6"><h2>Breakdown</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Net P/L</th></tr></thead><tbody id="bk2"></tbody></table></div></div>
@@ -898,12 +992,21 @@ function drawStats(){
   const d=[...S.trades].reverse().filter(t=>t.closed);
   let run=S.start,pts=[S.start],peak=S.start,dd=0;
   d.forEach(t=>{run=r(run+t.pl,2);pts.push(run);peak=Math.max(peak,run);dd=Math.max(dd,peak-run)});
-  const W=640,H=230,P=40,lo=Math.min(...pts),hi=Math.max(...pts),rg=(hi-lo)||1;
-  const X=i=>P+(pts.length>1?i*(W-2*P)/(pts.length-1):0),Y=v=>H-P-(v-lo)/rg*(H-2*P);
-  let eqh=()=>'<p class="m">Close a trade to see your equity curve.</p>';
-  if(d.length){
-    const ln=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
-    eqh=g=>`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:300px"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(k=>{const v=lo+rg*k/3,y=Y(v);return `<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="var(--bd)" stroke-width=".6" opacity=".8"/><text x="${W-P+4}" y="${y+3}" fill="var(--mut)" font-size="9">${money(v)}</text>`}).join('')}<line x1="${P}" x2="${W-P}" y1="${Y(S.start)}" y2="${Y(S.start)}" stroke="var(--bd)" stroke-dasharray="4 4"/><path d="${ln} L${X(pts.length-1)} ${H-P} L${X(0)} ${H-P}Z" fill="url(#${g})"/><path class="ln" d="${ln}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===pts.length-1?5:3}" fill="${v>=S.start?'var(--g)':'var(--r)'}" stroke="var(--card)" stroke-width="1.5"><title>${money(v)}</title></circle>`).join('')}<text x="${P}" y="14" fill="var(--mut)" font-size="11">${money(hi)}</text><text x="${P}" y="${H-8}" fill="var(--mut)" font-size="11">${money(lo)}</text></svg>`;
+  const EQ=window.EQP||'All',DAYS={'1W':7,'1M':30,'3M':91,'6M':182,'1Y':365},cut=DAYS[EQ]?Date.now()-DAYS[EQ]*864e5:0;
+  let base=S.start;const win=[];
+  d.forEach(t=>{const ts=t.date?new Date(t.date).getTime():NaN;if(cut&&ts<cut)base=r(base+t.pl,2);else win.push(t)});
+  const cp=[base];win.forEach(t=>cp.push(r(cp[cp.length-1]+t.pl,2)));
+  const W=640,H=260,P=50,Pb=34,Pt=16,lo0=Math.min(...cp),hi0=Math.max(...cp),pad=((hi0-lo0)||Math.abs(hi0)*.02||1)*.15,lo=lo0-pad,hi=hi0+pad,rg=hi-lo;
+  const X=i=>P+(cp.length>1?i*(W-P-16)/(cp.length-1):0),Y=v=>H-Pb-(v-lo)/rg*(H-Pb-Pt);
+  const cf=v=>Math.abs(v)>=1000?'$'+(v/1000).toFixed(Math.abs(v)>=10000?0:1)+'k':'$'+Math.round(v);
+  const fdt=s=>{const x=new Date(s);return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+  let eqh=()=>'<p class="m">'+(d.length?'No closed trades in this period.':'Close a trade to see your equity curve.')+'</p>';
+  if(win.length){
+    const ln=cp.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' '),li=cp.length-1,lx=X(li),ly=Y(cp[li]);
+    const chg=cp[0]?(cp[li]-cp[0])/cp[0]*100:0,up=cp[li]>=cp[0],col=up?'#4ade80':'#ff7b8b';
+    const bx=Math.max(P,Math.min(lx-80,W-176)),by=Math.max(4,ly-78);
+    const ticks=[...new Set([0,1,2,3,4,5].map(k=>Math.round(k*li/5)))];
+    eqh=g=>`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:340px"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3,4].map(k=>{const v=lo+rg*(k+.5)/5,y=Y(v);return `<line x1="${P}" x2="${W-16}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".05"/><text x="${P-10}" y="${y+3.5}" text-anchor="end" fill="var(--mut)" font-size="10.5">${cf(v)}</text>`}).join('')}<path d="${ln} L${lx} ${H-Pb} L${X(0)} ${H-Pb}Z" fill="url(#${g})"/><path class="ln" d="${ln}" fill="none" stroke="var(--eql)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><line x1="${lx}" x2="${lx}" y1="${ly}" y2="${H-Pb}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 5"/><circle cx="${lx}" cy="${ly}" r="13" fill="#f6bfec" opacity=".18"/><circle cx="${lx}" cy="${ly}" r="7" fill="#fbd0f3" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><g><rect x="${bx}" y="${by}" width="150" height="56" rx="12" fill="#0d0a0d" stroke="#fff" stroke-opacity=".12"/><text x="${bx+14}" y="${by+20}" fill="var(--mut)" font-size="10.5">${fdt(win[li-1].date)||'Latest'}</text><text x="${bx+14}" y="${by+42}" fill="#fff" font-size="14" font-weight="600">${money(cp[li])}</text><rect x="${bx+88}" y="${by+29}" width="52" height="18" rx="9" fill="${col}" fill-opacity=".16"/><text x="${bx+114}" y="${by+42}" text-anchor="middle" fill="${col}" font-size="10.5">${up?'+':''}${chg.toFixed(1)}%</text></g>${ticks.map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="${i===0?'start':i===li?'end':'middle'}" fill="var(--mut)" font-size="10.5">${i?fdt(win[i-1].date):'Start'}</text>`).join('')}</svg>`;
   }
   $('eq').innerHTML=eqh('gr');$('eq2').innerHTML=eqh('gr2');
   const w=d.filter(t=>t.pl>0),l=d.filter(t=>t.pl<0),gw=w.reduce((a,t)=>a+t.pl,0),gl=-l.reduce((a,t)=>a+t.pl,0),net=r(gw-gl,2);
@@ -2179,4 +2282,12 @@ boot();
 (function(){const T=document.querySelector('.tabs');if(!T)return;
  const c=()=>{if(innerWidth>640)return;const a=T.querySelector('button.on');if(a)T.scrollTo({left:a.offsetLeft-(T.clientWidth-a.offsetWidth)/2,behavior:'smooth'})};
  new MutationObserver(c).observe(T,{attributes:true,subtree:true,attributeFilter:['class']})})();
+
+(function(){
+ const w=$('who'),sync=()=>{const n=(w.textContent||'').trim();$('wname').textContent=n.split(' ')[0]||'Trader';try{$('umail').textContent=(CUR&&CUR.email)||''}catch(e){}};
+ new MutationObserver(sync).observe(w,{childList:true,characterData:true,subtree:true});sync();
+ const t=$('ttl'),t2=()=>{$('ttl2').textContent=t.textContent};new MutationObserver(t2).observe(t,{childList:true,characterData:true,subtree:true});t2();
+ $('hbell').onclick=()=>tab('settings');$('hgear').onclick=()=>tab('settings');
+ document.querySelectorAll('#eqp button').forEach(b=>b.onclick=()=>{window.EQP=b.dataset.p;document.querySelectorAll('#eqp button').forEach(x=>x.classList.toggle('on',x===b));drawStats()});
+})();
 </script></body></html>
