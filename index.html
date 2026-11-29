@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trading Journal</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#121826">
+<meta name="theme-color" content="#004323">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal">
@@ -406,6 +406,32 @@ td.mk details{margin-top:4px}
 .rvg button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#1a0f05;border-color:transparent}
 .rvl{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 @media(max-width:640px){.cd{min-height:50px}.cd b{font-size:10.5px}}
+
+/* ===== v22 palette: deep green + emerald on warm off-white ===== */
+:root{--bg:#f8f7f4;--card:#ffffff;--tx:#1a1917;--mut:#6a6e68;--bd:#dedcd9;--in:#f2f1ed;--ac:#15a463;--ac2:#22b170;--g:#0f9157;--r:#d63c3c;--w:#a16207;--sh:0 1px 2px rgba(26,25,23,.05),0 8px 24px rgba(26,25,23,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#004323;--card:#0b4b2d;--tx:#f4f7f5;--mut:#b3c7bd;--bd:#1d6745;--in:#003a1e;--ac:#15a463;--ac2:#22b170;--g:#4be0a0;--r:#ff7d7d;--w:#f2c94c;--sh:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.28)}}
+:root[data-theme="dark"]{--bg:#004323;--card:#0b4b2d;--tx:#f4f7f5;--mut:#b3c7bd;--bd:#1d6745;--in:#003a1e;--ac:#15a463;--ac2:#22b170;--g:#4be0a0;--r:#ff7d7d;--w:#f2c94c;--sh:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.28)}
+body{background:radial-gradient(900px 460px at 10% -14%,color-mix(in srgb,var(--ac2) 15%,transparent),transparent),var(--bg);background-attachment:fixed}
+body:before{background-image:radial-gradient(color-mix(in srgb,var(--tx) 11%,transparent) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 65%);mask-image:linear-gradient(180deg,#000,transparent 65%)}
+.card,.tabs,.res{background:var(--card);box-shadow:var(--sh)}
+.hasbg .card{background:color-mix(in srgb,var(--card) 82%,transparent)}
+.st{background:var(--card)}.st:before{background:var(--ac);width:28%}
+.res{background:color-mix(in srgb,var(--ac) 7%,var(--card))}
+input,select,textarea{box-shadow:none;background:var(--in)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+button{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 2px 6px color-mix(in srgb,var(--ac) 25%,transparent)}
+button.s{background:color-mix(in srgb,var(--tx) 6%,var(--card));color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+button.s:hover{background:color-mix(in srgb,var(--tx) 10%,var(--card))}
+.atabs button.on,.rvg button.on,.uin,.av0{color:#fff}
+h1,.hd h1,.lk>h1{background:none;color:var(--tx);-webkit-text-fill-color:var(--tx)}
+.lk>h1{animation:up .55s ease both}
+.p,.n{text-shadow:none}
+.hd{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:none}
+@media(min-width:641px){.hd{box-shadow:none}.tabs{background:var(--card)}.tabs button.on{color:var(--tx)}}
+@media(max-width:640px){.tabs{background:color-mix(in srgb,var(--card) 88%,transparent)}.tabs button.on{color:#fff;background:linear-gradient(180deg,var(--ac2),var(--ac));box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}}
+#lock{background:color-mix(in srgb,var(--bg) 78%,transparent)}.o3{background:#0f7a4a}
+.chip{border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+::selection{background:color-mix(in srgb,var(--ac) 35%,transparent)}
 </style></head><body class="locked"><div id="lock"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
 <svg class="pl" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 160 L80 130 L150 150 L230 90 L300 110 L380 50 L450 80 L540 40 L620 70 L700 30 L800 55" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
 <div class="card lk">
@@ -423,7 +449,7 @@ td.mk details{margin-top:4px}
 <p class="m" id="iosh" hidden style="font-size:12px;margin:8px 0">On iPhone or iPad: tap <b>Share</b> then <b>Add to Home Screen</b> to install this as an app.</p>
 <p class="m" id="lnote" style="font-size:12px;margin:8px 0"></p>
 <button class="s" id="lsw" style="width:100%;margin-bottom:6px"></button><button class="s" id="lfg">Forgot password?</button></div></div><div id="bg"></div><div id="bgo"></div><div class="w">
-<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v21</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span id="who"></span></span></div></div>
+<div class="hd"><h1><img class="hl" src="logo.png" alt=""><span id="ttl">Trading Journal</span> <small>v22</small></h1><div class="ses" id="ses"></div><div class="row hr"><span class="m" id="sync" style="font-size:12px;white-space:nowrap"></span><button class="s ib" id="adm" title="Admin panel" style="display:none"></button><span class="usr" id="usr" title="Edit profile"><img id="uav" class="uav" hidden alt=""><b class="uin" id="uini"></b><span id="who"></span></span></div></div>
 <p class="m" id="tag" style="margin:-6px 0 12px;display:none"></p>
 <div class="card ban" id="ann" style="display:none"></div>
 <div id="admin" style="display:none"><div class="card"><div class="atabs" id="atabs"><button class="s on" data-a="ov">Overview</button><button class="s" data-a="us">Users</button><button class="s" data-a="si">Site settings</button><button class="s" data-act="refresh" style="margin-left:auto">↻ Refresh</button></div></div><div id="apane"></div></div>
@@ -678,8 +704,8 @@ function refresh(){
 }
 async function ensureFresh(){if(SESS&&SESS.expires_at&&SESS.expires_at*1000<Date.now()+60000)await refresh()}
 async function fetchProfile(id){const a=await api('/rest/v1/profiles?id=eq.'+id+'&select=*');return a&&a[0]||null}
-const ACC={orange:['#ff7a1a','#ffb347'],blue:['#3b82f6','#22d3ee'],green:['#10b981','#a3e635'],purple:['#8b5cf6','#f472b6'],red:['#f43f5e','#fb923c']};
-const SITE0={title:'Trading Journal',tag:'',ann:'',annOn:false,signup:true,accent:'orange',risk:1,rr:2,start:1000,news:true,fees:true,pairsOff:[],
+const ACC={emerald:['#15a463','#22b170'],ember:['#ff7a1a','#ffb347'],blue:['#3b82f6','#22d3ee'],green:['#10b981','#a3e635'],purple:['#8b5cf6','#f472b6'],red:['#f43f5e','#fb923c']};
+const SITE0={title:'Trading Journal',tag:'',ann:'',annOn:false,signup:true,accent:'emerald',risk:1,rr:2,start:1000,news:true,fees:true,pairsOff:[],
   tabs:{dash:{on:true,l:'Dashboard'},plan:{on:true,l:'Playbook'},calc:{on:true,l:'Calculator'},journal:{on:true,l:'Journal'},stats:{on:true,l:'Stats'},news:{on:true,l:'News'},backup:{on:true,l:'Backup'},settings:{on:true,l:'Settings'},profile:{on:true,l:'Profile'}}};
 function loadSite(){
   const s=lsGet('tjsite',{})||{},d=JSON.parse(JSON.stringify(SITE0));
@@ -900,7 +926,8 @@ const PRE={gold:'radial-gradient(circle at 20% 15%,#f5c542,transparent 45%),radi
  euro:'radial-gradient(circle at 15% 25%,#2563eb,transparent 45%),radial-gradient(circle at 85% 75%,#facc15,transparent 40%),#0b1220',
  aurora:'radial-gradient(circle at 10% 20%,#7c3aed,transparent 45%),radial-gradient(circle at 90% 30%,#06b6d4,transparent 45%),radial-gradient(circle at 50% 100%,#10b981,transparent 50%),#0a0e1a',
  candles:'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 0 0/240px 160px repeat,#0b1220'};
-let B={t:'file',v:'bg.jpg',dim:55,blur:2};
+let B={t:'none',v:'',dim:55,blur:2};
+try{if(localStorage.getItem('tjpal')!=='22'){localStorage.removeItem('tjbg');localStorage.setItem('tjpal','22')}}catch(e){}
 try{const x=localStorage.getItem('tjbg');if(x)B=Object.assign(B,JSON.parse(x))}catch(e){}
 function saveBg(){try{localStorage.setItem('tjbg',JSON.stringify(B));$('bgm').textContent=''}catch(e){$('bgm').textContent='Image too big to save here, it will reset when you close the app.'}}
 function applyBg(){
@@ -1572,7 +1599,7 @@ function applySite(){
   ORD.forEach(k=>{const b=document.querySelector('.tabs button[data-t="'+k+'"]');b.textContent=SITE.tabs[k].l;b.style.display=tabOn(k)?'':'none'});
   document.querySelectorAll('[data-f]').forEach(e=>{const on=e.dataset.f==='news'?SITE.news:SITE.fees;e.style.display=on===false?'none':''});
   const R=document.documentElement.style,a=ACC[SITE.accent];
-  if(a&&SITE.accent!=='orange'){R.setProperty('--ac',a[0]);R.setProperty('--ac2',a[1])}else{R.removeProperty('--ac');R.removeProperty('--ac2')}
+  if(a&&SITE.accent!=='emerald'){R.setProperty('--ac',a[0]);R.setProperty('--ac2',a[1])}else{R.removeProperty('--ac');R.removeProperty('--ac2')}
   if(curTab&&!tabOn(curTab))tab(ORD.find(tabOn));
   moveInd();
 }
